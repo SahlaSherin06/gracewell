@@ -1,0 +1,653 @@
+{
+  "appointments": [
+    {
+      "id": "6d40",
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "1",
+      "doctorName": "Dr. John Mathew",
+      "doctorSpecialty": "Cardiology",
+      "date": "2026-04-25",
+      "time": "09:00 AM",
+      "reason": "dvcdfbsfgn",
+      "phone": "85296986545",
+      "appointmentType": "Normal",
+      "status": "Completed",
+      "updatedAt": "2026-04-03T05:05:35.629Z",
+      "createdAt": "2026-04-03T05:05:35.629Z"
+    },
+    {
+      "id": "0932",
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "1",
+      "doctorName": "Dr. John Mathew",
+      "doctorSpecialty": "Cardiology",
+      "date": "2026-04-07",
+      "time": "03:00 PM",
+      "reason": "awsdfghjk,l",
+      "phone": "852985627845",
+      "appointmentType": "Emergency",
+      "status": "Rejected",
+      "updatedAt": "2026-04-03T06:48:50.802Z",
+      "createdAt": "2026-04-03T06:48:50.802Z"
+    },
+    {
+      "id": "c750",
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "1",
+      "doctorName": "Dr. John Mathew",
+      "doctorSpecialty": "Cardiology",
+      "date": "2026-04-16",
+      "time": "09:00 AM",
+      "reason": "cvc",
+      "phone": "9656482",
+      "status": "Cancelled",
+      "createdAt": "2026-04-03T08:34:09.390Z"
+    },
+    {
+      "id": "9408",
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "1",
+      "doctorName": "Dr. John Mathew",
+      "doctorSpecialty": "Cardiology",
+      "date": "2026-04-10",
+      "time": "03:00 PM",
+      "reason": "dcds",
+      "phone": "963",
+      "appointmentType": "Normal",
+      "status": "Completed",
+      "updatedAt": "2026-04-03T08:39:47.228Z",
+      "createdAt": "2026-04-03T08:39:47.229Z"
+    },
+    {
+      "id": "2b77",
+      "patientId": "bd71",
+      "patientName": "Adil ",
+      "patientEmail": "adil@gmail.com",
+      "doctorId": "8",
+      "doctorName": "Dr. Ananya Roy",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-04-07",
+      "time": "11:00 AM",
+      "reason": "Migrane.",
+      "phone": "9961235808",
+      "appointmentType": "Emergency",
+      "status": "Cancelled",
+      "updatedAt": "2026-04-06T11:12:04.875Z",
+      "createdAt": "2026-04-06T11:12:04.875Z"
+    },
+    {
+      "id": "3e1a",
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-04-16",
+      "time": "03:00 PM",
+      "reason": "adc",
+      "phone": "984652",
+      "appointmentType": "Emergency",
+      "status": "Completed",
+      "updatedAt": "2026-04-10T07:11:31.252Z",
+      "createdAt": "2026-04-10T07:11:31.252Z"
+    },
+    {
+      "id": "ad36",
+      "patientId": "bd71",
+      "patientName": "Adil ",
+      "patientEmail": "adil@gmail.com",
+      "doctorId": "1",
+      "doctorName": "Dr. John Mathew",
+      "doctorSpecialty": "Cardiology",
+      "date": "2026-04-11",
+      "time": "03:00 PM",
+      "reason": "loose motipn",
+      "phone": "955542154451",
+      "appointmentType": "Emergency",
+      "status": "Accepted",
+      "updatedAt": "2026-04-11T10:39:56.503Z",
+      "createdAt": "2026-04-11T10:39:56.503Z"
+    },
+    {
+      "id": "37f3",
+      "patientId": "bd71",
+      "patientName": "Adil ",
+      "patientEmail": "adil@gmail.com",
+      "doctorId": "1",
+      "doctorName": "Dr. John Mathew",
+      "doctorSpecialty": "Cardiology",
+      "date": "2026-04-12",
+      "time": "11:00 AM",
+      "reason": "dxdcfegrhjuythgrfed",
+      "phone": "97845256298",
+      "appointmentType": "Emergency",
+      "status": "Rejected",
+      "updatedAt": "2026-04-12T06:46:37.023Z",
+      "createdAt": "2026-04-12T06:46:37.023Z",
+      "rejectionNote": "rdfgvbhnj"
+    },
+    {
+      "id": "341a",
+      "patientId": "957b",
+      "patientName": "aminshan",
+      "patientEmail": "amin@gmail.com",
+      "doctorId": "1",
+      "doctorName": "Dr. John Mathew",
+      "doctorSpecialty": "Cardiology",
+      "date": "2026-04-14",
+      "time": "11:00 AM",
+      "reason": "ghfvbzkjdfvb",
+      "phone": "05487896523",
+      "appointmentType": "Normal",
+      "status": "Cancelled",
+      "updatedAt": "2026-04-12T12:00:30.862Z",
+      "createdAt": "2026-04-12T12:00:30.862Z"
+    },
+    {
+      "id": "8718",
+      "patientId": "957b",
+      "patientName": "aminshan",
+      "patientEmail": "amin@gmail.com",
+      "doctorId": "1",
+      "doctorName": "Dr. John Mathew",
+      "doctorSpecialty": "Cardiology",
+      "date": "2026-04-23",
+      "time": "03:00 PM",
+      "reason": "dfkgvhdfigh",
+      "phone": ",54563",
+      "appointmentType": "Emergency",
+      "status": "Completed",
+      "updatedAt": "2026-04-12T12:00:53.508Z",
+      "createdAt": "2026-04-12T12:00:53.508Z"
+    },
+    {
+      "id": "c56d",
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-04-18",
+      "time": "",
+      "reason": "sysdgasdasdhsaj sjhdgashdsha",
+      "phone": "3487347837354",
+      "appointmentType": "Emergency",
+      "status": "Rejected",
+      "updatedAt": "2026-04-18T05:41:30.679Z",
+      "createdAt": "2026-04-18T05:41:30.679Z",
+      "rejectionNote": "no time"
+    },
+    {
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-04-20",
+      "time": "11:00 AM",
+      "reason": "adkjcndskjcnd",
+      "phone": "655265235632",
+      "appointmentType": "Normal",
+      "status": "Pending",
+      "updatedAt": "2026-04-20T10:51:32.931Z",
+      "id": "bda0"
+    },
+    {
+      "id": "eeea",
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "1",
+      "doctorName": "Dr. John Mathew",
+      "doctorSpecialty": "Cardiology",
+      "date": "2026-04-21",
+      "time": "11:00 AM",
+      "reason": "sgdhfcytfdac",
+      "phone": "7854129846512",
+      "appointmentType": "Emergency",
+      "status": "Cancelled",
+      "updatedAt": "2026-04-21T04:11:05.097Z",
+      "createdAt": "2026-04-21T04:11:05.097Z"
+    },
+    {
+      "id": "3e9f",
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "3",
+      "doctorName": "Dr. Rahul Nair",
+      "doctorSpecialty": "Orthopedic",
+      "date": "2026-04-29",
+      "time": "09:00 AM",
+      "reason": "s,kschbshjb",
+      "phone": "89521856265",
+      "appointmentType": "Normal",
+      "status": "Pending",
+      "updatedAt": "2026-04-21T04:21:48.036Z",
+      "createdAt": "2026-04-21T04:21:48.036Z"
+    },
+    {
+      "id": "592f",
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-04-27",
+      "time": "03:00 PM",
+      "reason": "aadkhjcgwudyfgcbdshc",
+      "phone": "8512956235623",
+      "appointmentType": "Emergency",
+      "status": "Cancelled",
+      "updatedAt": "2026-04-21T04:24:42.094Z",
+      "createdAt": "2026-04-21T04:24:42.094Z"
+    },
+    {
+      "id": "0560",
+      "patientId": "8067",
+      "patientName": "Nabhan",
+      "patientEmail": "nabhan@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-04-26",
+      "time": "02:00 PM",
+      "reason": "sdasx",
+      "phone": "9685485285",
+      "appointmentType": "Normal",
+      "status": "Pending",
+      "updatedAt": "2026-04-21T05:52:23.877Z",
+      "createdAt": "2026-04-21T05:52:23.877Z"
+    }
+  ],
+  "patients": [
+    {
+      "id": "8067",
+      "name": "Nabhan",
+      "email": "nabhan@gmail.com",
+      "password": "asdfg",
+      "age": "18",
+      "gender": "Male",
+      "phone": "9648213552",
+      "dob": "2007-04-23",
+      "address": "kozhikode",
+      "bloodGroup": "A+"
+    },
+    {
+      "id": "bd71",
+      "name": "Adil ",
+      "email": "adil@gmail.com",
+      "password": "123455",
+      "age": "23",
+      "gender": "Male",
+      "phone": "9656646846",
+      "dob": "2003-08-30",
+      "address": "dkcmsldc",
+      "bloodGroup": "A+"
+    },
+    {
+      "id": "2e7d",
+      "name": "Saniya",
+      "email": "saniya@gmail.com",
+      "password": "asdfg",
+      "age": "20",
+      "gender": "Female",
+      "phone": "9975103234",
+      "dob": "8522-02-05"
+    },
+    {
+      "id": "957b",
+      "name": "aminshan",
+      "email": "amin@gmail.com",
+      "password": "asdfg",
+      "age": "19",
+      "gender": "Male",
+      "phone": "7510323472",
+      "dob": "2026-04-28",
+      "role": "patient"
+    }
+  ],
+  "doctors": [
+    {
+      "id": "1",
+      "name": "Dr. John Mathew",
+      "email": "john@gmail.com",
+      "password": "asdfg",
+      "specialty": "Cardiology",
+      "qualification": "MBBS, MD (Cardio)",
+      "exp": "10+ years",
+      "role": "doctordashboard",
+      "image": "https://i.pinimg.com/736x/a6/37/af/a637af58eac0458a1d28b5e403206911.jpg",
+      "hospital": "Gracewell Hospital",
+      "bio": "Dr. John Mathew is a highly experienced cardiologist with over 15 years of expertise in diagnosing complex heart conditions. He is known for his patient-centered approach.",
+      "education": [
+        "MBBS – AIIMS Delhi",
+        "MD Cardiology – CMC Vellore",
+        "Fellowship in Interventional Cardiology"
+      ],
+      "experience": [
+        {
+          "roles": "Senior Cardiologist – Gracewell Hospital",
+          "period": "2019-Present"
+        },
+        {
+          "roles": "Consultant Cardiologist – Apollo Hospital",
+          "period": "2014-2019"
+        }
+      ],
+      "availability": [
+        {
+          "day": "Monday",
+          "time": "10:00 AM – 2:00 PM"
+        },
+        {
+          "day": "Tuesday",
+          "time": "10:00 AM – 2:00 PM"
+        },
+        {
+          "day": "Wednesday",
+          "time": "2:00 PM – 6:00 PM"
+        }
+      ],
+      "reviews": [
+        "Very friendly and professional doctor.",
+        "The best cardiologist I've visited in years."
+      ],
+      "handlesEmergency": true,
+      "phone": "9975103234",
+      "region": "sfgfdbdb"
+    },
+    {
+      "id": "2",
+      "name": "Dr. Sarah Thomas",
+      "email": "sarah@gmail.com",
+      "password": "asdfg",
+      "specialty": "Neurology",
+      "qualification": "MBBS, DM (Neuro)",
+      "exp": "12+ years",
+      "image": "https://i.pinimg.com/1200x/6c/59/95/6c599523460f54ddeba81f3cd689ae04.jpg",
+      "hospital": "City Neuro Center",
+      "bio": "Dr. Sarah specializes in neurological disorders, focusing on stroke recovery and epilepsy management.",
+      "education": [
+        "MBBS – Government Medical College",
+        "DM Neurology – NIMHANS"
+      ],
+      "experience": [
+        {
+          "roles": "Head of Neurology – City Neuro Center",
+          "period": "2020-Present"
+        }
+      ],
+      "availability": [
+        {
+          "day": "Thursday",
+          "time": "09:00 AM – 01:00 PM"
+        },
+        {
+          "day": "Friday",
+          "time": "09:00 AM – 01:00 PM"
+        }
+      ],
+      "reviews": [
+        "Extremely knowledgeable and patient.",
+        "Saved my mother from a severe migraine condition."
+      ],
+      "handlesEmergency": false
+    },
+    {
+      "id": "3",
+      "name": "Dr. Rahul Nair",
+      "specialty": "Orthopedic",
+      "qualification": "MBBS, MS (Ortho)",
+      "exp": "16+ years",
+      "image": "https://i.pinimg.com/736x/50/01/6a/50016a8c9ef67cd3dbf61f9097cbf942.jpg",
+      "hospital": "Bone & Joint Clinic",
+      "bio": "Expert in joint replacement surgeries and sports medicine.",
+      "education": [
+        "MBBS – JIPMER",
+        "MS Orthopedics – CMC Vellore"
+      ],
+      "experience": [
+        {
+          "role": "Senior Consultant – Bone & Joint Clinic",
+          "period": "2018-Present"
+        }
+      ],
+      "availability": [
+        {
+          "day": "Monday",
+          "time": "02:00 PM – 06:00 PM"
+        },
+        {
+          "day": "Wednesday",
+          "time": "02:00 PM – 06:00 PM"
+        }
+      ],
+      "reviews": [
+        "Great surgeon, my knee replacement was successful.",
+        "Very approachable doctor."
+      ],
+      "handlesEmergency": true
+    },
+    {
+      "id": "4",
+      "name": "Dr. Elena Gilbert",
+      "specialty": "Pediatrics",
+      "qualification": "MBBS, MD (Peda)",
+      "exp": "8+ years",
+      "image": "https://i.pinimg.com/1200x/28/5b/92/285b926543910d790975aa5d1826a1c0.jpg",
+      "hospital": "Kids Care Hospital",
+      "bio": "Passionate about child development and infectious disease management in children.",
+      "education": [
+        "MBBS – Madras Medical College",
+        "MD Pediatrics – St. Johns"
+      ],
+      "experience": [
+        {
+          "role": "Consultant – Kids Care Hospital",
+          "period": "2021-Present"
+        }
+      ],
+      "availability": [
+        {
+          "day": "Saturday",
+          "time": "10:00 AM – 04:00 PM"
+        }
+      ],
+      "reviews": [
+        "Kids love her! Very gentle.",
+        "Understands pediatric needs perfectly."
+      ],
+      "handlesEmergency": true
+    },
+    {
+      "id": "5",
+      "name": "Dr. Marcus Vane",
+      "specialty": "Cardiology",
+      "qualification": "MBBS, MD, FRCP",
+      "exp": "16+ years",
+      "image": "https://i.pinimg.com/736x/6d/07/63/6d07632922295ad93ec581cdd71c5098.jpg",
+      "hospital": "Heart Care Institute",
+      "bio": "Pioneer in interventional cardiology with a focus on minimally invasive procedures.",
+      "education": [
+        "MBBS – Oxford University",
+        "MD – Harvard Medical School"
+      ],
+      "experience": [
+        {
+          "role": "Chief Cardiologist – Heart Care Institute",
+          "period": "2015-Present"
+        }
+      ],
+      "availability": [
+        {
+          "day": "Tuesday",
+          "time": "10:00 AM – 02:00 PM"
+        },
+        {
+          "day": "Thursday",
+          "time": "10:00 AM – 02:00 PM"
+        }
+      ],
+      "reviews": [
+        "World-class treatment.",
+        "Very professional and precise."
+      ],
+      "handlesEmergency": true
+    },
+    {
+      "id": "6",
+      "name": "Dr. Priya Sharma",
+      "specialty": "ENT",
+      "qualification": "MBBS, MS (ENT)",
+      "exp": "9+ years",
+      "image": "https://i.pinimg.com/736x/4c/a6/e2/4ca6e2625541c9901c9d3dff74fac12e.jpg",
+      "hospital": "ENT Speciality Center",
+      "bio": "Specialist in sinus surgery and hearing restoration procedures.",
+      "education": [
+        "MBBS – Stanley Medical College",
+        "MS ENT – PGI Chandigarh"
+      ],
+      "experience": [
+        {
+          "role": "Consultant – ENT Speciality Center",
+          "period": "2022-Present"
+        }
+      ],
+      "availability": [
+        {
+          "day": "Monday",
+          "time": "09:00 AM – 01:00 PM"
+        }
+      ],
+      "reviews": [
+        "Fixed my chronic sinus issue.",
+        "Very patient in explaining the procedure."
+      ],
+      "handlesEmergency": false
+    },
+    {
+      "id": "7",
+      "name": "Dr. David Chen",
+      "specialty": "General Medicine",
+      "qualification": "MBBS, MD",
+      "exp": "10+ years",
+      "image": "https://i.pinimg.com/736x/47/a4/44/47a4448f2df0046ee1f7bed28f87e551.jpg",
+      "hospital": "City General Hospital",
+      "bio": "Focuses on chronic lifestyle disease management and preventive medicine.",
+      "education": [
+        "MBBS – National University",
+        "MD – General Medicine"
+      ],
+      "experience": [
+        {
+          "role": "Physician – City General Hospital",
+          "period": "2016-Present"
+        }
+      ],
+      "availability": [
+        {
+          "day": "Everyday",
+          "time": "09:00 AM – 06:00 PM"
+        }
+      ],
+      "reviews": [
+        "Always listens to concerns.",
+        "Highly recommended for family care."
+      ],
+      "handlesEmergency": false
+    },
+    {
+      "id": "8",
+      "name": "Dr. Ananya Roy",
+      "specialty": "Neurology",
+      "qualification": "MBBS, DM (Neuro)",
+      "exp": "11+ years",
+      "image": "https://i.pinimg.com/736x/c9/e0/b5/c9e0b5e45aad1de8e27b25ec6ce3cd27.jpg",
+      "hospital": "Neuro Life Care",
+      "bio": "Dedicated to treating movement disorders and spinal health.",
+      "education": [
+        "MBBS – KMC Manipal",
+        "DM Neurology – Sree Chitra Tirunal"
+      ],
+      "experience": [
+        {
+          "role": "Consultant – Neuro Life Care",
+          "period": "2017-Present"
+        }
+      ],
+      "availability": [
+        {
+          "day": "Friday",
+          "time": "02:00 PM – 06:00 PM"
+        }
+      ],
+      "reviews": [
+        "Changed my quality of life completely.",
+        "Great bedside manner."
+      ],
+      "handlesEmergency": true
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": "250f",
+      "appointmentId": "8718",
+      "patientId": "957b",
+      "doctorId": "1",
+      "doctorName": "Dr. John Mathew",
+      "date": "2026-04-13",
+      "diagnosis": "sdknvbcksjvnbf",
+      "symptoms": "kcsbvjshdbvc",
+      "advice": "sknbvihsfbvfkh",
+      "followUp": "",
+      "medicines": [
+        {
+          "name": "kncbsc",
+          "dosage": "",
+          "duration": "",
+          "instruction": ""
+        }
+      ]
+    },
+    {
+      "id": "140d",
+      "appointmentId": "3e1a",
+      "patientId": "8067",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "date": "2026-04-18",
+      "diagnosis": "",
+      "symptoms": "aldjajks jkhashdjasn akdjad",
+      "advice": "asddasdasjkd asjklkdlas",
+      "followUp": "",
+      "medicines": [
+        {
+          "name": "paracatmol",
+          "dosage": "1-0-1",
+          "duration": "5",
+          "instruction": "test"
+        },
+        {
+          "name": "asdas",
+          "dosage": "sdfsddsf",
+          "duration": "434",
+          "instruction": "dszdsa"
+        }
+      ]
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
