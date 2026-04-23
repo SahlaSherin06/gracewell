@@ -1,18 +1,22 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/context/authContext";
-import { useRouter } from "next/navigation";
-import { getAppointmentsByDoctor, updateAppointmentStatus, getUserById} from "@/lib/api";
-import { Search, Calendar, Clock, Phone, CheckCircle, XCircle, Eye, FileText, X, Users} from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { getAppointmentsByDoctor, updateAppointmentStatus, updateAppointmentNote, getUserById} from "@/lib/api";
+import { Search, Calendar, Clock, Phone, CheckCircle, Eye, FileText, X, Users} from "lucide-react";
 
-type AppointmentStatus = "Pending" | "Completed" | "Cancelled" | "Accepted" | "Rejected";
+type AppointmentStatus = "Pending" | "Completed" | "Cancelled" | "Accepted";
 
 export default function DoctorAppointmentsPage() {
   const { user } = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const clearedHighlightRef = useRef(false);
   const [appointments, setAppointments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isFading, setIsFading] = useState(false);
+  const [activeHighlightId, setActiveHighlightId] = useState<string | null>(null);
   
   // States for Features
   const [filter, setFilter] = useState<string>("all");
@@ -21,10 +25,9 @@ export default function DoctorAppointmentsPage() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   
-  // Reject form states
-  const [rejectMode, setRejectMode] = useState(false);
-  const [rejectNote, setRejectNote] = useState("");
-  const [rescheduleDate, setRescheduleDate] = useState("");
+  // Note panel states
+  const [noteMode, setNoteMode] = useState(false);
+  const [doctorNote, setDoctorNote] = useState("");
 
   const itemsPerPage = 10;
 
@@ -33,6 +36,42 @@ export default function DoctorAppointmentsPage() {
   useEffect(() => {
     fetchData();
   }, [user]);
+
+  // URL -> UI sync (filter + highlight)
+  const highlightId = searchParams.get("highlight");
+  const filterParam = searchParams.get("filter");
+
+  useEffect(() => {
+    if (!filterParam) return;
+    // expected: Pending / Accepted / Completed / Cancelled / all / today / upcoming
+    setFilter(filterParam);
+    setCurrentPage(1);
+  }, [filterParam]);
+
+  // Smooth fade when filter/search/page changes (reduces "jumping" feel)
+  useEffect(() => {
+    setIsFading(true);
+    const t = setTimeout(() => setIsFading(false), 140);
+    return () => clearTimeout(t);
+  }, [filter, searchQuery, currentPage]);
+
+  useEffect(() => {
+    if (!highlightId) return;
+    const id = String(highlightId);
+    setActiveHighlightId(id);
+
+    // One-time highlight: remove `highlight` from the URL after first use
+    if (!clearedHighlightRef.current) {
+      clearedHighlightRef.current = true;
+      const nextUrl = filterParam
+        ? `/doctor/drappointment?filter=${encodeURIComponent(filterParam)}`
+        : "/doctor/drappointment";
+      router.replace(nextUrl, { scroll: false });
+    }
+
+    const clearHighlight = setTimeout(() => setActiveHighlightId(null), 1800);
+    return () => clearTimeout(clearHighlight);
+  }, [highlightId, filter, currentPage, appointments.length, searchQuery]);
 
   const fetchData = async () => {
     if (!user?.id) return;
@@ -57,10 +96,24 @@ export default function DoctorAppointmentsPage() {
       const matchesFilter = 
         filter === "all" ? true :
         filter === "today" ? appt.date === todayStr :
-        filter === "upcoming" ? (appt.date > todayStr && !["Cancelled", "Rejected", "Completed"].includes(appt.status)) :
+        filter === "upcoming" ? (appt.date > todayStr && !["Cancelled", "Completed"].includes(appt.status)) :
         appt.status?.toLowerCase() === filter.toLowerCase();
 
       return matchesSearch && matchesFilter;
+    }).sort((a, b) => {
+      const aCreated = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const bCreated = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      if (aCreated !== bCreated) return bCreated - aCreated;
+
+      const aId = Number(a.id);
+      const bId = Number(b.id);
+      if (!Number.isNaN(aId) && !Number.isNaN(bId) && aId !== bId) {
+        return bId - aId;
+      }
+
+      const aDate = new Date(`${a.date}T${a.time || "00:00"}`).getTime();
+      const bDate = new Date(`${b.date}T${b.time || "00:00"}`).getTime();
+      return bDate - aDate;
     });
   }, [appointments, searchQuery, filter, todayStr]);
 
@@ -72,16 +125,17 @@ export default function DoctorAppointmentsPage() {
   );
 
   // ── ACTIONS ──
-  const handleStatusUpdate = async (id: string | number, status: AppointmentStatus, note?: string, reschedule?: string) => {
+  const handleStatusUpdate = async (id: string | number, status: AppointmentStatus, note?: string) => {
     await updateAppointmentStatus(id, status, note);
     fetchData(); // Refresh list
     
-    setAppointments(prev => prev.map(a => a.id === id ? { ...a, status, rejectionNote: note, rescheduleDate: reschedule } : a));
+    setAppointments(prev => prev.map(a => a.id === id ? { ...a, status, doctorMessage: note } : a));
     
     if (selectedAppt?.id === id) {
-      setSelectedAppt((prev: any) => ({ ...prev, status, rejectionNote: note, rescheduleDate: reschedule }));
-      setRejectMode(false);
-      if (status !== 'Rejected') setIsDrawerOpen(false); 
+      setSelectedAppt((prev: any) => ({ ...prev, status, doctorMessage: note }));
+      setNoteMode(false);
+      setDoctorNote("");
+      setIsDrawerOpen(false); 
     }
   };
 
@@ -89,9 +143,8 @@ export default function DoctorAppointmentsPage() {
     // Map original reason data to UI symptom string
     const mappedAppt = { ...appt, symptoms: appt.reason };
     setSelectedAppt(mappedAppt);
-    setRejectMode(false);
-    setRejectNote("");
-    setRescheduleDate("");
+    setNoteMode(false);
+    setDoctorNote("");
     setIsDrawerOpen(true);
 
     if (appt.patientId) {
@@ -111,10 +164,16 @@ export default function DoctorAppointmentsPage() {
     }
   };
 
-  const handleRejectSubmit = () => {
-    if (selectedAppt) {
-      handleStatusUpdate(selectedAppt.id, "Rejected", rejectNote, rescheduleDate);
-    }
+  const handleNoteSubmit = async () => {
+    if (!selectedAppt) return;
+    const note = doctorNote.trim();
+    if (!note) return;
+
+    await updateAppointmentStatus(selectedAppt.id, selectedAppt.status, note);
+    fetchData();
+    setNoteMode(false);
+    setDoctorNote("");
+    setIsDrawerOpen(false);
   };
 
   return (
@@ -132,10 +191,7 @@ export default function DoctorAppointmentsPage() {
           <div className="flex-1 overflow-y-auto p-6 space-y-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {/* Patient Info */}
             <div className="text-center space-y-3">
-              <img 
-                src={selectedAppt?.patientImage || "https://cdn-icons-png.flaticon.com/512/149/149071.png"} 
-                className="w-24 h-24 rounded-[2rem] object-cover mx-auto ring-4 ring-blue-50"
-              />
+              <PatientAvatar name={selectedAppt?.patientName} className="w-24 h-24 rounded-[2rem] mx-auto ring-4 ring-blue-50 text-3xl" />
               <div>
                 <h3 className="text-xl font-bold text-slate-800">{selectedAppt?.patientName}</h3>
                 <p className="text-sm text-slate-400 font-medium">Patient ID: #PAT-{selectedAppt?.id}</p>
@@ -165,30 +221,22 @@ export default function DoctorAppointmentsPage() {
                  </div>
               )}
 
-              {/* REJECTED Note */}
-              {selectedAppt?.status === "Rejected" && (
-                 <div className="p-4 bg-rose-50 border border-rose-100 rounded-2xl mb-4">
-                    <h4 className="text-xs font-black uppercase text-rose-400 tracking-wider mb-1">Reason for Rejection</h4>
-                    <p className="text-sm font-semibold text-rose-700">{selectedAppt?.rejectionNote || "Unable to accommodate appointment."}</p>
-                 </div>
-              )}
-
-              {/* REJECT MODE FORM */}
-              {rejectMode ? (
+              {/* NOTE FORM */}
+              {noteMode ? (
                 <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4 shadow-sm animate-in slide-in-from-bottom-2">
                   <div>
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">Reason / Note to Patient</label>
+                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">Note to Patient</label>
                     <textarea 
-                      value={rejectNote}
-                      onChange={(e) => setRejectNote(e.target.value)}
-                      placeholder="I am sorry, I have an emergency at that time..."
+                      value={doctorNote}
+                      onChange={(e) => setDoctorNote(e.target.value)}
+                      placeholder="Any instructions or message for the patient..."
                       className="mt-1 w-full p-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-rose-500 outline-none resize-none"
                       rows={3}
                     />
                   </div>
                   <div className="flex gap-2 pt-2">
-                     <button onClick={handleRejectSubmit} className="flex-1 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-sm">Confirm</button>
-                     <button onClick={() => setRejectMode(false)} className="py-2 px-4 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl font-bold text-sm">Cancel</button>
+                     <button onClick={handleNoteSubmit} className="flex-1 py-2 bg-[#1E3A5F] hover:bg-[#162d4a] text-white rounded-xl font-bold text-sm">Send Note</button>
+                     <button onClick={() => setNoteMode(false)} className="py-2 px-4 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl font-bold text-sm">Cancel</button>
                   </div>
                 </div>
               ) : (
@@ -196,7 +244,7 @@ export default function DoctorAppointmentsPage() {
                   {selectedAppt?.status === "Pending" && (
                      <div className="grid grid-cols-2 gap-3">
                         <button onClick={() => handleStatusUpdate(selectedAppt.id, "Accepted")} className="flex items-center justify-center gap-2 py-3 bg-emerald-600 text-white rounded-xl font-bold text-sm shadow-lg shadow-emerald-200 transition-transform active:scale-95"><CheckCircle size={18}/> Accept</button>
-                        <button onClick={() => setRejectMode(true)} className="flex items-center justify-center gap-2 py-3 bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 rounded-xl font-bold text-sm transition-transform active:scale-95"><XCircle size={18}/> Reject</button>
+                        <button onClick={() => setNoteMode(true)} className="flex items-center justify-center gap-2 py-3 bg-white border border-[#1E3A5F]/20 text-[#1E3A5F] hover:bg-blue-50 rounded-xl font-bold text-sm transition-transform active:scale-95">Note</button>
                      </div>
                   )}
 
@@ -253,7 +301,7 @@ export default function DoctorAppointmentsPage() {
 
         {/* FILTERS BAR */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
-          {["all", "today", "upcoming", "Pending", "Accepted", "Completed", "Rejected", "Cancelled"].map((f) => (
+          {["all", "today", "upcoming", "Pending", "Accepted", "Completed", "Cancelled"].map((f) => (
             <button
               key={f}
               onClick={() => {setFilter(f); setCurrentPage(1);}}
@@ -269,7 +317,11 @@ export default function DoctorAppointmentsPage() {
         </div>
 
         {/* APPOINTMENT LIST TABLE-LIKE VIEW */}
-        <div className="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
+        <div
+          className={`bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden transition-opacity duration-200 ${
+            isFading ? "opacity-0" : "opacity-100"
+          }`}
+        >
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead className="bg-slate-50/50 border-b border-slate-100">
@@ -281,14 +333,20 @@ export default function DoctorAppointmentsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-50">
-                {paginatedData.map((appt) => (
-                  <tr key={appt.id} className="hover:bg-slate-50/50 transition-colors group">
+                {paginatedData.map((appt) => {
+                  const isHighlighted = activeHighlightId && String(appt.id) === String(activeHighlightId);
+                  return (
+                  <tr
+                    key={appt.id}
+                    className={`group transition-colors duration-1000 ease-out ${
+                      isHighlighted
+                        ? "bg-blue-50/70 hover:bg-blue-50/70"
+                        : "hover:bg-slate-50/50"
+                    }`}
+                  >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <img 
-                          src={appt.patientImage || "https://cdn-icons-png.flaticon.com/512/149/149071.png"} 
-                          className="w-10 h-10 rounded-full object-cover ring-2 ring-slate-100"
-                        />
+                        <PatientAvatar name={appt.patientName} className="w-10 h-10 rounded-full ring-2 ring-slate-100 text-sm" />
                         <div>
                           <p className="font-bold text-slate-800 text-sm">{appt.patientName}</p>
                           <p className="text-[11px] text-slate-400 flex items-center gap-1"><Phone size={10}/> {appt.phone || "No phone"}</p>
@@ -313,10 +371,10 @@ export default function DoctorAppointmentsPage() {
                               <CheckCircle size={14} /> Accept
                             </button>
                             <button 
-                              onClick={(e) => { e.stopPropagation(); openDrawer(appt); setRejectMode(true); }}
-                              className="px-3 py-1.5 bg-rose-50 text-rose-600 rounded-lg hover:bg-rose-600 hover:text-white transition-all flex items-center gap-1.5 text-xs font-bold"
+                              onClick={(e) => { e.stopPropagation(); openDrawer(appt); setNoteMode(true); }}
+                              className="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-all flex items-center gap-1.5 text-xs font-bold"
                             >
-                              <XCircle size={14} /> Reject
+                              Note
                             </button>
                           </>
                         )}
@@ -337,7 +395,7 @@ export default function DoctorAppointmentsPage() {
                       </div>
                     </td>
                   </tr>
-                ))}
+                )})}
               </tbody>
             </table>
           </div>
@@ -410,7 +468,6 @@ function StatusBadge({ status }: { status: string }) {
     Accepted: "bg-blue-50 text-blue-600 border border-blue-200",
     Completed: "bg-emerald-50 text-emerald-600 border border-emerald-200",
     Cancelled: "bg-slate-100 text-slate-500 border border-slate-200",
-    Rejected: "bg-rose-50 text-rose-600 border border-rose-200",
   };
   return (
     <span className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${styles[status] || "bg-slate-100 text-slate-500"}`}>
@@ -426,4 +483,20 @@ function DetailBox({ label, value }: { label: string, value: string }) {
       <p className="text-sm font-bold text-slate-700">{value}</p>
     </div>
   )
+}
+
+function PatientAvatar({ name, className = "" }: { name?: string; className?: string }) {
+  const initials = (name || "P")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("") || "P";
+
+  return (
+    <div className={`flex items-center justify-center bg-gradient-to-br from-[#1E3A5F] to-[#2563eb] text-white font-extrabold ${className}`}>
+      {initials}
+    </div>
+  );
 }

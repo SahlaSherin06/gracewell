@@ -74,7 +74,7 @@ export default function PatientDashboard() {
 
   // Notification Logic (Only show status updates/notes from doctor, latest first natively by reversing array)
   const sortedNotifications = [...appointments]
-    .filter((a) => a.status === "Cancelled" || a.status === "Rejected" || a.status === "Accepted" || a.status === "Confirmed" || a.doctorMessage || a.rejectionNote)
+    .filter((a) => a.status === "Cancelled" || a.status === "Accepted" || a.status === "Confirmed" || a.doctorMessage)
     .reverse();
 
   return (
@@ -178,7 +178,21 @@ export default function PatientDashboard() {
                         </div>
                       </div>
                       <div className="shrink-0 mt-2 sm:mt-0">
-                         <StatusBadge status={app.status === 'Accepted' ? 'Confirmed' : app.status} />
+                         <div className="flex items-center gap-2">
+                           <StatusBadge status={app.status === 'Accepted' ? 'Confirmed' : app.status} />
+                           {app.status === "Pending" && (
+                             <button
+                               type="button"
+                               onClick={(e) => {
+                                 e.stopPropagation();
+                                 router.push("/myappointments");
+                               }}
+                               className="px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest bg-[#1E3A5F] text-white hover:bg-[#162d4a] transition-colors"
+                             >
+                               Next →
+                             </button>
+                           )}
+                         </div>
                       </div>
                     </div>
                   );
@@ -202,7 +216,7 @@ export default function PatientDashboard() {
               {sortedNotifications.length > 0 && <span className="text-xs font-bold bg-rose-50 text-rose-500 px-2.5 py-1 rounded-full">{sortedNotifications.length} New</span>}
             </h2>
             
-            <div className="space-y-4">
+            <div className="space-y-4 max-h-[520px] overflow-y-auto pr-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {sortedNotifications.length > 0 ? (
                 sortedNotifications.slice(0, 5).map((a, i) => {
                   const doctor = doctors.find((d) => String(d.id) === String(a.doctorId));
@@ -212,7 +226,7 @@ export default function PatientDashboard() {
                   return (
                     <div
                       key={i}
-                      onClick={() => router.push(`/myappointments/${a.id}`)}
+                      onClick={() => router.push("/myappointments")}
                       className={`cursor-pointer appointment-row p-4 rounded-[1.25rem] transition-all relative border hover:scale-[1.02] ${
                          isNew 
                          ? "border-blue-200 bg-blue-50/50 shadow-sm" 
@@ -228,12 +242,12 @@ export default function PatientDashboard() {
                         {a.status} • {a.date}
                       </p>
 
-                      {/* Diagnostic/Rejection Notes */}
-                      {(a.rejectionNote || a.doctorMessage) && (
+                      {/* Doctor Notes */}
+                      {a.doctorMessage && (
                         <div className="mt-3 p-3 bg-white border border-slate-100 rounded-xl shadow-sm">
-                          <p className="text-[10px] font-black uppercase text-slate-400 mb-1 tracking-widest">{a.rejectionNote ? "Provider Note" : "Message"}</p>
+                          <p className="text-[10px] font-black uppercase text-slate-400 mb-1 tracking-widest">Provider Note</p>
                           <p className="text-xs text-slate-600 font-semibold italic">
-                            "{a.rejectionNote || a.doctorMessage}"
+                            "{a.doctorMessage}"
                           </p>
                         </div>
                       )}
@@ -284,7 +298,6 @@ function StatusBadge({ status }: { status: string }) {
     Confirmed: "bg-blue-50 text-blue-600 border-blue-200",
     Completed: "bg-emerald-50 text-emerald-600 border-emerald-200",
     Cancelled: "bg-slate-100 text-slate-500 border-slate-200",
-    Rejected: "bg-rose-50 text-rose-600 border-rose-200",
   };
   return (
     <span className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border ${styles[status] || "bg-slate-100 text-slate-500"}`}>

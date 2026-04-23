@@ -199,9 +199,10 @@
       "reason": "adkjcndskjcnd",
       "phone": "655265235632",
       "appointmentType": "Normal",
-      "status": "Pending",
+      "status": "Rejected",
       "updatedAt": "2026-04-20T10:51:32.931Z",
-      "id": "bda0"
+      "id": "bda0",
+      "rejectionNote": "i have an emergency"
     },
     {
       "id": "eeea",
@@ -267,20 +268,107 @@
       "reason": "sdasx",
       "phone": "9685485285",
       "appointmentType": "Normal",
-      "status": "Pending",
+      "status": "Completed",
       "updatedAt": "2026-04-21T05:52:23.877Z",
       "createdAt": "2026-04-21T05:52:23.877Z"
+    },
+    {
+      "id": "d84b",
+      "patientId": "bd71",
+      "patientName": "Adil ",
+      "patientEmail": "adil@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-04-23",
+      "time": "11:00 AM",
+      "reason": "hxhbcyidwgwkdjcvbdwkc",
+      "phone": "9638578452",
+      "appointmentType": "Emergency",
+      "status": "Accepted",
+      "updatedAt": "2026-04-21T14:49:31.571Z",
+      "createdAt": "2026-04-21T14:49:31.571Z"
+    },
+    {
+      "id": "fb68",
+      "patientId": "bd71",
+      "patientName": "Adil ",
+      "patientEmail": "adil@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-04-21",
+      "time": "02:00 PM",
+      "reason": "sdcsdvcsvc",
+      "phone": "9628481526",
+      "appointmentType": "Normal",
+      "status": "Accepted",
+      "updatedAt": "2026-04-21T15:20:39.502Z",
+      "createdAt": "2026-04-21T15:20:39.502Z"
+    },
+    {
+      "id": "94b2",
+      "patientId": "957b",
+      "patientName": "aminshan",
+      "patientEmail": "amin@gmail.com",
+      "doctorId": "4",
+      "doctorName": "Dr. Elena Gilbert",
+      "doctorSpecialty": "Pediatrics",
+      "date": "2026-04-23",
+      "time": "10:00 AM",
+      "reason": "mxcbjhcx",
+      "phone": "8965324512",
+      "appointmentType": "Normal",
+      "status": "Accepted",
+      "updatedAt": "2026-04-21T15:25:34.990Z",
+      "createdAt": "2026-04-21T15:25:34.990Z",
+      "doctorMessage": "bvcjhscscmc zcc"
+    },
+    {
+      "id": "7c86",
+      "patientId": "957b",
+      "patientName": "aminshan",
+      "patientEmail": "amin@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-04-21",
+      "time": "11:00 AM",
+      "reason": ",scno lj",
+      "phone": "7845120985",
+      "appointmentType": "Normal",
+      "status": "Accepted",
+      "updatedAt": "2026-04-21T15:28:44.158Z",
+      "createdAt": "2026-04-21T15:28:44.158Z"
+    },
+    {
+      "id": "c74a",
+      "patientId": "957b",
+      "patientName": "aminshan",
+      "patientEmail": "amin@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-04-30",
+      "time": "09:00 AM",
+      "reason": "jhqhsggyugxi",
+      "phone": "8956132846",
+      "appointmentType": "Normal",
+      "status": "Pending",
+      "updatedAt": "2026-04-21T15:36:12.657Z",
+      "createdAt": "2026-04-21T15:36:12.657Z",
+      "doctorMessage": "i have an emergency"
     }
   ],
   "patients": [
     {
       "id": "8067",
       "name": "Nabhan",
-      "email": "nabhan@gmail.com",
-      "password": "asdfg",
+      "email": "nabu@gmail.com",
+      "password": "qwerty",
       "age": "18",
       "gender": "Male",
-      "phone": "9648213552",
+      "phone": "9648213555",
       "dob": "2007-04-23",
       "address": "kozhikode",
       "bloodGroup": "A+"
@@ -445,6 +533,8 @@
       "id": "4",
       "name": "Dr. Elena Gilbert",
       "specialty": "Pediatrics",
+      "email": "elena@gmail.com",
+      "password": "asdfg",
       "qualification": "MBBS, MD (Peda)",
       "exp": "8+ years",
       "image": "https://i.pinimg.com/1200x/28/5b/92/285b926543910d790975aa5d1826a1c0.jpg",
@@ -645,6 +735,26 @@
           "dosage": "sdfsddsf",
           "duration": "434",
           "instruction": "dszdsa"
+        }
+      ]
+    },
+    {
+      "id": "36b4",
+      "appointmentId": "0560",
+      "patientId": "8067",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "date": "2026-04-21",
+      "diagnosis": "",
+      "symptoms": "",
+      "advice": "",
+      "followUp": "",
+      "medicines": [
+        {
+          "name": "",
+          "dosage": "",
+          "duration": "",
+          "instruction": ""
         }
       ]
     }

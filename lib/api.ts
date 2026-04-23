@@ -115,10 +115,24 @@ export const getAppointmentsByDoctor = async (doctorId: string | number) => {
 export const updateAppointmentStatus = async (
   id: number | string,
   status: string,
-  rejectionNote?: string
+  doctorMessage?: string
 ) => {
   const payload: any = { status };
-  if (rejectionNote) payload.rejectionNote = rejectionNote;
+  if (doctorMessage) payload.doctorMessage = doctorMessage;
+
+  const res = await fetch(`${API}/appointments/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  return res.json();
+};
+
+export const updateAppointmentNote = async (
+  id: number | string,
+  doctorMessage: string
+) => {
+  const payload: any = { doctorMessage };
 
   const res = await fetch(`${API}/appointments/${id}`, {
     method: "PATCH",

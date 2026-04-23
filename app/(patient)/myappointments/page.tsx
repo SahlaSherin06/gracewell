@@ -89,7 +89,7 @@ export default function MyAppointments() {
         : activeTab === "Completed"
         ? status === "completed" 
         : activeTab === "Cancelled"
-        ? status === "cancelled" || status === "rejected"
+        ? status === "cancelled"
         : false;
 
     const matchesSearch =
@@ -302,7 +302,6 @@ function StatusBadge({ status }: { status: string }) {
     Confirmed: "bg-blue-50 text-blue-600 border-blue-200",
     Completed: "bg-emerald-50 text-emerald-600 border-emerald-200",
     Cancelled: "bg-rose-50 text-rose-600 border-rose-200",
-    Rejected: "bg-rose-50 text-rose-600 border-rose-200",
   };
   return (
     <span className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border shadow-sm ${styles[status] || "bg-slate-100 text-slate-500"}`}>

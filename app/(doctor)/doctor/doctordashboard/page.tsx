@@ -16,6 +16,8 @@ export default function DoctorDashboard() {
   const [processed, setProcessed] = useState<string[]>([]);
   const [filter, setFilter] = useState<"all" | "today" | "upcoming">("all");
   const [chartData, setChartData] = useState<any[]>([]);
+  const [isChartDragging, setIsChartDragging] = useState(false);
+  const [notifications, setNotifications] = useState<any[]>([]);
 
   const today = new Date().toISOString().split("T")[0];
 
@@ -26,6 +28,37 @@ export default function DoctorDashboard() {
       const data = await getAppointmentsByDoctor(user.id);
       setAppointments(data);
       generateChartData(data);
+
+      // Stable "last 5" notifications (kept even if status changes later)
+      setNotifications((prev) => {
+        const existing = new Set(prev.map((n: any) => String(n.id)));
+        const next = [...prev];
+
+        for (const a of data) {
+          if (a?.status !== "Pending" && a?.status !== "Cancelled") continue;
+          const idStr = String(a.id);
+          if (existing.has(idStr)) continue;
+
+          next.unshift({
+            id: a.id,
+            status: a.status,
+            patientName: a.patientName,
+            date: a.date,
+            time: a.time,
+            createdAt: Date.now(),
+          });
+          existing.add(idStr);
+        }
+
+        const trimmed = next.slice(0, 5);
+        try {
+          localStorage.setItem(
+            `doctor_notifs_${user.id}`,
+            JSON.stringify(trimmed)
+          );
+        } catch {}
+        return trimmed;
+      });
     };
 
     fetchData();
@@ -33,6 +66,13 @@ export default function DoctorDashboard() {
 
     const stored = localStorage.getItem("processed_notifs");
     if (stored) setProcessed(JSON.parse(stored));
+
+    const storedNotifs = localStorage.getItem(`doctor_notifs_${user.id}`);
+    if (storedNotifs) {
+      try {
+        setNotifications(JSON.parse(storedNotifs));
+      } catch {}
+    }
 
     return () => clearInterval(interval);
   }, [user]);
@@ -55,23 +95,13 @@ export default function DoctorDashboard() {
     return true;
   });
 
-  const nextAppointment = appointments
-    .filter(a => a.status === "Pending")
-    .sort(
-      (a, b) =>
-        new Date(a.date + " " + a.time).getTime() -
-        new Date(b.date + " " + b.time).getTime()
-    )[0];
-
-  const notifications = appointments.filter(
-    (a) => a.status === "Pending" || a.status === "Cancelled"
-  );
-
   const handleNotificationClick = (id: string) => {
     const updated = [...processed, id];
     setProcessed(updated);
     localStorage.setItem("processed_notifs", JSON.stringify(updated));
-    router.push(`/doctor/doctorappointments?highlight=${id}`);
+    const n = notifications.find((x: any) => String(x.id) === String(id));
+    const targetFilter = n?.status === "Cancelled" ? "Cancelled" : "Pending";
+    router.push(`/doctor/drappointment?filter=${targetFilter}&highlight=${id}`);
   };
 
   const unreadCount = notifications.filter(n => !processed.includes(n.id)).length;
@@ -108,7 +138,7 @@ export default function DoctorDashboard() {
   ];
 
   const handleNextClick = () => {
-    router.push("/doctor/doctorappointments");
+    router.push("/doctor/drappointment");
   };
 
   const CustomTooltip = ({ active, payload, label }: any) => {
@@ -205,7 +235,12 @@ export default function DoctorDashboard() {
             </div>
           </div>
 
-          <div className="h-64">
+          <div
+            className="h-64"
+            onMouseDown={() => setIsChartDragging(true)}
+            onMouseUp={() => setIsChartDragging(false)}
+            onMouseLeave={() => setIsChartDragging(false)}
+          >
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
                 <defs>
@@ -227,13 +262,19 @@ export default function DoctorDashboard() {
                   tickLine={false}
                   allowDecimals={false}
                 />
-                <Tooltip content={<CustomTooltip />} />
+                {!isChartDragging && (
+                  <Tooltip
+                    content={<CustomTooltip />}
+                    isAnimationActive={false}
+                  />
+                )}
                 <Area
                   type="monotone"
                   dataKey="appointments"
                   stroke="#1E3A5F"
                   strokeWidth={2.5}
                   fill="url(#apptGradient)"
+                  isAnimationActive={false}
                   dot={{ r: 4, fill: "#fff", stroke: "#1E3A5F", strokeWidth: 2.5 }}
                   activeDot={{ r: 6, fill: "#1E3A5F", stroke: "#fff", strokeWidth: 2 }}
                 />
@@ -255,7 +296,7 @@ export default function DoctorDashboard() {
                 </p>
               </div>
               <button
-                onClick={() => router.push("/doctor/doctorappointments")}
+                onClick={() => router.push("/doctor/drappointments")}
                 className="flex items-center gap-1.5 text-sm text-[#1E3A5F] font-semibold hover:gap-3 transition-all duration-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl"
               >
                 View All <ArrowRight size={14} />
@@ -285,25 +326,29 @@ export default function DoctorDashboard() {
                 .filter(a => a.status !== "Cancelled")
                 .reverse()
                 .map((app) => {
-                const isNext = nextAppointment?.id === app.id;
                 const statusColors: Record<string, string> = {
                   Pending:   "bg-amber-100 text-amber-700",
                   Completed: "bg-emerald-100 text-emerald-700",
                   Rejected:  "bg-rose-100 text-rose-700",
+                  Cancelled: "bg-slate-100 text-slate-500",
                 };
                 const statusDot: Record<string, string> = {
                   Pending:   "bg-amber-400",
                   Completed: "bg-emerald-500",
                   Rejected:  "bg-rose-600",
+                  Cancelled: "bg-slate-300",
                 };
                 return (
                   <div
                     key={app.id}
-                    className={`appointment-item flex items-center gap-4 p-4 rounded-2xl border transition-all duration-200 group ${
-                      isNext
-                        ? "border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50"
-                        : "border-slate-100 bg-slate-50/60 hover:bg-white hover:border-slate-200 hover:shadow-sm"
-                    }`}
+                    onClick={() => {
+                      const targetFilter =
+                        app.status === "Cancelled" ? "Cancelled" : "Pending";
+                      router.push(
+                        `/doctor/drappointment?filter=${targetFilter}&highlight=${app.id}`
+                      );
+                    }}
+                    className="appointment-item flex items-center gap-4 p-4 rounded-2xl border transition-all duration-200 group border-slate-100 bg-slate-50/60 hover:bg-white hover:border-slate-200 hover:shadow-sm cursor-pointer"
                   >
                     <div className="relative flex-shrink-0">
                       <img
@@ -331,9 +376,13 @@ export default function DoctorDashboard() {
                           {app.status}
                         </span>
                       )}
-                      {isNext && (
+                      {app.status === "Pending" && (
                         <button
-                          onClick={handleNextClick}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            router.push(`/doctor/drappointment?filter=Pending&highlight=${app.id}`);
+                          }}
                           className="text-xs bg-[#1E3A5F] hover:bg-[#162d4a] text-white font-bold px-2.5 py-1 rounded-lg transition-colors duration-200 cursor-pointer"
                         >
                           Next →
@@ -371,7 +420,7 @@ export default function DoctorDashboard() {
               )}
             </div>
 
-            {notifications.length === 0 ? (
+              {notifications.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 gap-3">
                 <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center">
                   <Bell size={22} className="text-slate-300" />
@@ -381,7 +430,7 @@ export default function DoctorDashboard() {
               </div>
             ) : (
               <div className="space-y-2.5">
-                {notifications.map((n) => {
+                {notifications.slice(0, 5).map((n) => {
                   const isUnread = !processed.includes(n.id);
                   return (
                   <div
@@ -425,7 +474,7 @@ export default function DoctorDashboard() {
         {/* ── QUICK ACTIONS ── */}
         <div className="quick-actions-container grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {[
-            { label: "Appointments", path: "/doctor/doctorappointments", icon: <Calendar size={22} />, desc: "Manage all" },
+            { label: "Appointments", path: "/doctor/drappointment", icon: <Calendar size={22} />, desc: "Manage all" },
             { label: "Patients",     path: "/doctor/patients",           icon: <Users size={22} />,    desc: "View records" },
             { label: "Prescriptions",path: "/doctor/prescription",      icon: <FileText size={22} />, desc: "Write & view" },
             { label: "Schedule",     path: "/doctor/doctorschedule",     icon: <LayoutDashboard size={22} />, desc: "Set availability" },
