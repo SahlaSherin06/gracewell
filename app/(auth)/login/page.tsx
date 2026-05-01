@@ -23,8 +23,17 @@ const handleLogin = async (e: React.FormEvent) => {
   setLoading(true);
 
   try {
-    const patients = await fetch("http://localhost:5000/patients").then(res => res.json());
-    const doctors = await fetch("http://localhost:5000/doctors").then(res => res.json());
+    const patients = await fetch("http://localhost:5000/patients").then((res) =>
+      res.json()
+    );
+
+    const doctors = await fetch("http://localhost:5000/doctors").then((res) =>
+      res.json()
+    );
+
+    const admins = await fetch("http://localhost:5000/admins").then((res) =>
+      res.json()
+    );
 
     const foundPatient = patients.find(
       (p: any) => p.email === email && p.password === password
@@ -34,12 +43,19 @@ const handleLogin = async (e: React.FormEvent) => {
       (d: any) => d.email === email && d.password === password
     );
 
+    const foundAdmin = admins.find(
+      (a: any) =>
+        a.adminEmail === email && a.password === password
+    );
+
     let user = null;
 
-    if (foundPatient) {
-      user = { ...foundPatient, role: "patient" };
+    if (foundAdmin) {
+      user = { ...foundAdmin, role: "admin" };
     } else if (foundDoctor) {
       user = { ...foundDoctor, role: "doctor" };
+    } else if (foundPatient) {
+      user = { ...foundPatient, role: "patient" };
     }
 
     if (!user) {
@@ -51,19 +67,19 @@ const handleLogin = async (e: React.FormEvent) => {
 
     toast.success("Login Successful ✅");
 
-    // ✅ FIX: Always go to HOME
-   const redirect = searchParams.get("redirect");
+    const redirect = searchParams.get("redirect");
 
-if (redirect) {
-  router.push(redirect);
-} else {
-  if (user.role === "doctor") {
-    router.push("/doctor/doctordashboard");
-  } else {
-    router.push("/patientdashboard");
-  }
-}
-
+    if (redirect) {
+      router.push(redirect);
+    } else {
+      if (user.role === "admin") {
+        router.push("/admin/admindashboard");
+      } else if (user.role === "doctor") {
+        router.push("/doctor/doctordashboard");
+      } else {
+        router.push("/patientdashboard");
+      }
+    }
   } catch (error) {
     console.error(error);
     toast.error("Server error ❌");

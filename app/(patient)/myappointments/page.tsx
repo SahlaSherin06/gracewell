@@ -209,9 +209,7 @@ function AppointmentCard({ app, onCancel, onViewDetails }: { app: any; onCancel:
               {app.doctor.image ? (
                  <img src={app.doctor.image} alt="doc" className="w-16 h-16 rounded-[1rem] object-cover ring-4 ring-slate-50 shadow-sm" />
               ) : (
-                 <div className="w-16 h-16 rounded-[1rem] bg-slate-50 flex items-center justify-center text-slate-300 border border-slate-100">
-                   <User size={28} />
-                 </div>
+                 <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="doc" className="w-16 h-16 rounded-[1rem] object-cover ring-4 ring-slate-50 shadow-sm bg-white" />
               )}
               {isCancellable && (
                 <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-sm">
@@ -243,7 +241,7 @@ function AppointmentCard({ app, onCancel, onViewDetails }: { app: any; onCancel:
            </div>
         </div>
 
-        <div className="mt-auto flex gap-3">
+        <div className="mt-auto flex flex-col sm:flex-row gap-3">
           <button
             onClick={() => onViewDetails(app.id)}
             className="flex-1 py-3.5 rounded-2xl bg-[#1E3A5F] text-white text-sm font-bold hover:shadow-lg hover:shadow-blue-900/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
@@ -262,7 +260,7 @@ function AppointmentCard({ app, onCancel, onViewDetails }: { app: any; onCancel:
 
           {app.status === "Completed" && (
             <button
-              onClick={() => toast.info("Prescription view coming soon!")}
+              onClick={() => window.location.href = `/prescription/${app.id}`}
               className="flex-1 py-3.5 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 text-sm font-bold hover:bg-emerald-100 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm whitespace-nowrap"
             >
               <FileText size={16} /> Prescription

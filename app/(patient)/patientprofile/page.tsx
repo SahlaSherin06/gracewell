@@ -363,8 +363,9 @@ export default function ProfilePage() {
                     setFormData((p) => ({ ...p, age: v.replace(/\D/g, "").slice(0, 3) })),
                   inputProps: {
                     inputMode: "numeric",
-                    pattern: "\\d*",
+                    
                     maxLength: 3,
+      
                   },
                 },
                 {

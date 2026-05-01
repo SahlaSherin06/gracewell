@@ -52,6 +52,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         const endpoint =
           parsed.role === "doctor"
             ? `${API}/doctors/${parsed.id}`
+            : parsed.role === "admin"
+            ? `${API}/admins/${parsed.id}`
             : `${API}/patients/${parsed.id}`;
 
         const freshUser = await fetch(endpoint).then((r) => r.json());
@@ -63,7 +65,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
         setUser(mergedUser);
         localStorage.setItem("gracewell_user", JSON.stringify(mergedUser));
-      } catch (err) {
+      } catch {
         setUser(parsed);
       }
 
@@ -95,7 +97,7 @@ if (!user) {
       } else if (user.role === "patient") {
         router.replace("/patientdashboard");
       } else if (user.role === "admin") {
-        router.replace("/admin/dashboard");
+        router.replace("/admin/admindashboard");
       }
     }
   }, [user, loading, router]);

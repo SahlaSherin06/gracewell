@@ -63,7 +63,7 @@ export default function Navbar() {
     if (!user) return;
 
     if (user.role === "doctor") router.push("/doctor/doctordashboard");
-    else if (user.role === "admin") router.push("/admin/dashboard"); // ✅ FIXED
+    else if (user.role === "admin") router.push("/admin/admindashboard");
     else router.push("/patientdashboard");
   };
 

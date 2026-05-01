@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useAuth } from "@/context/authContext";
 import { useRouter } from "next/navigation";
-import { getAppointmentsByDoctor } from "@/lib/api";
+import { getAppointmentsByDoctor, getDoctorById } from "@/lib/api";
 import { Bell,  ArrowRight,  Calendar,  Users,  CheckCircle,  Clock,  LayoutDashboard,  FileText,  XCircle,  TrendingUp,} from "lucide-react";
 import {  XAxis,  YAxis,  Tooltip,  ResponsiveContainer,  CartesianGrid,  Area,  AreaChart,} from "recharts";
 
@@ -26,6 +26,7 @@ export default function DoctorDashboard() {
 
     const fetchData = async () => {
       const data = await getAppointmentsByDoctor(user.id);
+      const docData = await getDoctorById(user.id);
       setAppointments(data);
       generateChartData(data);
 
@@ -41,6 +42,7 @@ export default function DoctorDashboard() {
 
           next.unshift({
             id: a.id,
+            type: "appointment",
             status: a.status,
             patientName: a.patientName,
             date: a.date,
@@ -48,6 +50,25 @@ export default function DoctorDashboard() {
             createdAt: Date.now(),
           });
           existing.add(idStr);
+        }
+
+        if (docData?.scheduleConfig?.holidays) {
+          for (const hol of docData.scheduleConfig.holidays) {
+            if (hol.status !== "approved" && hol.status !== "rejected") continue;
+            const idStr = `leave_${hol.id}_${hol.status}`;
+            if (existing.has(idStr)) continue;
+
+            next.unshift({
+              id: idStr,
+              type: "leave",
+              status: hol.status,
+              patientName: "Leave Request",
+              date: hol.date,
+              time: hol.duration || "Full Day",
+              createdAt: Date.now(),
+            });
+            existing.add(idStr);
+          }
         }
 
         const trimmed = next.slice(0, 5);
@@ -100,8 +121,12 @@ export default function DoctorDashboard() {
     setProcessed(updated);
     localStorage.setItem("processed_notifs", JSON.stringify(updated));
     const n = notifications.find((x: any) => String(x.id) === String(id));
-    const targetFilter = n?.status === "Cancelled" ? "Cancelled" : "Pending";
-    router.push(`/doctor/drappointment?filter=${targetFilter}&highlight=${id}`);
+    if (n?.type === "leave") {
+      router.push(`/doctor/doctorschedule`);
+    } else {
+      const targetFilter = n?.status || "Pending";
+      router.push(`/doctor/drappointment?filter=${targetFilter}&highlight=${id}`);
+    }
   };
 
   const unreadCount = notifications.filter(n => !processed.includes(n.id)).length;
@@ -296,7 +321,7 @@ export default function DoctorDashboard() {
                 </p>
               </div>
               <button
-                onClick={() => router.push("/doctor/drappointments")}
+                onClick={() => router.push("/doctor/drappointment")}
                 className="flex items-center gap-1.5 text-sm text-[#1E3A5F] font-semibold hover:gap-3 transition-all duration-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl"
               >
                 View All <ArrowRight size={14} />
@@ -325,6 +350,7 @@ export default function DoctorDashboard() {
               {filteredAppointments
                 .filter(a => a.status !== "Cancelled")
                 .reverse()
+                .slice(0, 5)
                 .map((app) => {
                 const statusColors: Record<string, string> = {
                   Pending:   "bg-amber-100 text-amber-700",
@@ -342,35 +368,36 @@ export default function DoctorDashboard() {
                   <div
                     key={app.id}
                     onClick={() => {
-                      const targetFilter =
-                        app.status === "Cancelled" ? "Cancelled" : "Pending";
+                      const targetFilter = app.status || "Pending";
                       router.push(
                         `/doctor/drappointment?filter=${targetFilter}&highlight=${app.id}`
                       );
                     }}
-                    className="appointment-item flex items-center gap-4 p-4 rounded-2xl border transition-all duration-200 group border-slate-100 bg-slate-50/60 hover:bg-white hover:border-slate-200 hover:shadow-sm cursor-pointer"
+                    className="appointment-item flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl border transition-all duration-200 group border-slate-100 bg-slate-50/60 hover:bg-white hover:border-slate-200 hover:shadow-sm cursor-pointer"
                   >
-                    <div className="relative flex-shrink-0">
-                      <img
-                        src={app.patientImage || "https://cdn-icons-png.flaticon.com/512/149/149071.png"}
-                        className="w-11 h-11 rounded-full object-cover border-2 border-white shadow"
-                        alt="patient"
-                      />
-                      {app.status && (
-                        <span className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white ${statusDot[app.status] || "bg-slate-300"}`} />
-                      )}
+                    <div className="flex items-center gap-4 w-full sm:w-auto">
+                      <div className="relative flex-shrink-0">
+                        <img
+                          src={app.patientImage || "https://cdn-icons-png.flaticon.com/512/149/149071.png"}
+                          className="w-11 h-11 rounded-full object-cover border-2 border-white shadow"
+                          alt="patient"
+                        />
+                        {app.status && (
+                          <span className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white ${statusDot[app.status] || "bg-slate-300"}`} />
+                        )}
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-slate-800 text-sm truncate">
+                          {app.patientName}
+                        </h3>
+                        <p className="text-xs text-slate-400 mt-0.5">
+                          {app.date} • {app.time}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-slate-800 text-sm truncate">
-                        {app.patientName}
-                      </h3>
-                      <p className="text-xs text-slate-400 mt-0.5">
-                        {app.date} • {app.time}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-2 flex-shrink-0">
+                    <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 flex-shrink-0 mt-2 sm:mt-0">
                       {app.status && (
                         <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg ${statusColors[app.status] || "bg-slate-100 text-slate-500"}`}>
                           {app.status}
@@ -444,23 +471,38 @@ export default function DoctorDashboard() {
                   >
                     {isUnread && <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-amber-500 border-2 border-white rounded-full -mt-1 -mr-1"></span>}
                     <div className={`mt-1 w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                      n.status === "Cancelled"
+                      n.status === "Cancelled" || n.status === "rejected"
                         ? "bg-red-100"
+                        : n.status === "approved"
+                        ? "bg-emerald-100"
                         : "bg-amber-100"
                     }`}>
-                      {n.status === "Cancelled"
+                      {n.status === "Cancelled" || n.status === "rejected"
                         ? <XCircle size={14} className="text-red-500" />
+                        : n.status === "approved"
+                        ? <CheckCircle size={14} className="text-emerald-500" />
                         : <Bell size={14} className="text-amber-500" />
                       }
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm text-slate-700 leading-snug">
-                        <span className="font-semibold">{n.patientName}</span>{" "}
-                        <span className="text-slate-500">
-                          {n.status === "Cancelled"
-                            ? "cancelled their appointment"
-                            : "booked an appointment"}
-                        </span>
+                        {n.type === "leave" ? (
+                           <>
+                             <span className="font-semibold">Leave Request</span>{" "}
+                             <span className="text-slate-500">
+                               was {n.status}
+                             </span>
+                           </>
+                        ) : (
+                           <>
+                             <span className="font-semibold">{n.patientName}</span>{" "}
+                             <span className="text-slate-500">
+                               {n.status === "Cancelled"
+                                 ? "cancelled their appointment"
+                                 : "booked an appointment"}
+                             </span>
+                           </>
+                        )}
                       </p>
                       <p className="text-xs text-slate-400 mt-1">{n.date} • {n.time}</p>
                     </div>

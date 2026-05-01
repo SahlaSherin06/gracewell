@@ -177,7 +177,7 @@ export default function MyPatientsPage() {
                   <div className="p-6">
                     <div className="flex items-start justify-between mb-5">
                       <div className="flex items-center gap-4">
-                        <PatientAvatar name={patient.name} className="w-14 h-14 rounded-2xl text-lg" />
+                        <PatientAvatar image={patient.image} name={patient.name} className="w-14 h-14 rounded-2xl text-lg" />
                         <div>
                           <h3 className="font-bold text-slate-900 group-hover:text-[#1E3A5F] transition-colors">{patient.name}</h3>
                           <div className="flex items-center gap-2 mt-1">
@@ -261,18 +261,13 @@ export default function MyPatientsPage() {
   );
 }
 
-function PatientAvatar({ name, className = "" }: { name?: string; className?: string }) {
-  const initials = (name || "P")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || "")
-    .join("") || "P";
-
+function PatientAvatar({ image, name, className = "" }: { image?: string; name?: string; className?: string }) {
+  const imgSrc = image || "https://cdn-icons-png.flaticon.com/512/149/149071.png";
   return (
-    <div className={`flex items-center justify-center bg-gradient-to-br from-[#1E3A5F] to-[#2563eb] text-white font-extrabold shadow-inner border border-white/30 ${className}`}>
-      {initials}
-    </div>
+    <img 
+      src={imgSrc} 
+      alt={name || "patient"} 
+      className={`object-cover bg-white shadow-sm ring-2 ring-slate-50 ${className}`} 
+    />
   );
 }

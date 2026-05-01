@@ -9,7 +9,7 @@
 	} from "lucide-react"; 
 	import { toast } from "react-toastify";
 	import { getAllDoctors, createAppointment, checkAvailability, updateAppointment, getAppointmentsByPatient, getAppointmentsByDoctor } from "@/lib/api";
-	import { Doctor } from "@/types/docter";
+	import { Doctor } from "@/types/doctor";
 	import { useAuth } from "@/context/authContext";
 	import gsap from "gsap";
 	import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -52,13 +52,44 @@
 		phone: "",
 	});
 
+	const [timeSlots, setTimeSlots] = useState<string[]>(["09:00", "10:00", "11:00", "14:00", "15:00", "16:00"]);
+	const [dayOffMessage, setDayOffMessage] = useState<string | null>(null);
+
 	// Refs for GSAP
 	const headerRef = useRef(null);
 	const cardsContainerRef = useRef(null);
 	const sidebarRef = useRef(null);
 	const patientInfoRef = useRef(null);
 
-	const timeSlots = ["09:00 AM", "10:00 AM", "11:00 AM", "02:00 PM", "03:00 PM", "04:00 PM"];
+	// Helpers
+	const timeToMins = (timeStr: string) => {
+		if (!timeStr) return 0;
+		// Handle both "09:00" and old "09:00 AM" format
+		let h = 0, m = 0;
+		if (timeStr.includes(' ')) {
+		  const parts = timeStr.split(' ');
+		  const timeParts = parts[0].split(':');
+		  h = Number(timeParts[0]);
+		  m = Number(timeParts[1]);
+		  if (parts[1].toUpperCase() === 'PM' && h !== 12) h += 12;
+		  if (parts[1].toUpperCase() === 'AM' && h === 12) h = 0;
+		} else {
+		  const timeParts = timeStr.split(':');
+		  h = Number(timeParts[0]);
+		  m = Number(timeParts[1]);
+		}
+		return h * 60 + m;
+	};
+
+	const formatTime = (timeStr: string) => {
+		if (!timeStr) return "";
+		// If already formatted AM/PM, return it
+		if (timeStr.includes("AM") || timeStr.includes("PM")) return timeStr;
+		const [h, m] = timeStr.split(':').map(Number);
+		const ampm = h >= 12 ? 'PM' : 'AM';
+		const h12 = h % 12 || 12;
+		return `${h12}:${m.toString().padStart(2, '0')} ${ampm}`;
+	};
 
 	// 1. Load Data
 	useEffect(() => {
@@ -128,10 +159,78 @@
 		fetchBookedSlots();
 	}, [selectedDoctor, formData.date]);
 
+	// Generate dynamic slots based on Doctor's schedule configuration
+	useEffect(() => {
+		if (!selectedDoctor || !formData.date) {
+			setTimeSlots(["09:00", "10:00", "11:00", "14:00", "15:00", "16:00"]);
+			setDayOffMessage(null);
+			return;
+		}
+
+		const config = selectedDoctor.scheduleConfig;
+		if (!config) {
+			setTimeSlots(["09:00", "10:00", "11:00", "14:00", "15:00", "16:00"]);
+			setDayOffMessage(null);
+			return;
+		}
+
+		const d = new Date(formData.date);
+		const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+		const dayName = dayNames[d.getDay()];
+
+		const holiday = config.holidays?.find((h: any) => h.date === formData.date);
+		if (holiday) {
+			setTimeSlots([]);
+			setDayOffMessage(`Holiday: ${holiday.reason}`);
+			return;
+		}
+
+		if (!config.workingDays?.includes(dayName)) {
+			setTimeSlots([]);
+			setDayOffMessage(`Doctor unavailable on ${dayName}s`);
+			return;
+		}
+
+		setDayOffMessage(null);
+
+		let slots = [];
+		let currMins = timeToMins(config.startTime);
+		const endMins = timeToMins(config.endTime);
+		const duration = config.slotDuration || 30;
+		const breaks = config.breaks || [];
+		
+		while (currMins + duration <= endMins) {
+			const h = Math.floor(currMins / 60).toString().padStart(2, '0');
+			const m = (currMins % 60).toString().padStart(2, '0');
+			const timeStr24 = `${h}:${m}`;
+			
+			const slotEndMins = currMins + duration;
+			let isBreak = false;
+			for (const brk of breaks) {
+				const brkStart = timeToMins(brk.start);
+				const brkEnd = timeToMins(brk.end);
+				if ((currMins >= brkStart && currMins < brkEnd) || (slotEndMins > brkStart && slotEndMins <= brkEnd)) {
+					isBreak = true;
+					break;
+				}
+			}
+			
+			const slotId = `${formData.date}_${timeStr24}`;
+			const isBlocked = config.blockedSlots?.includes(slotId);
+			
+			if (!isBreak && !isBlocked) {
+				slots.push(timeStr24); 
+			}
+			currMins += duration;
+		}
+		
+		setTimeSlots(slots);
+	}, [selectedDoctor, formData.date]);
+
 	// 2. Variables
 	const filteredDoctors = doctors.filter(doc => 
-		doc.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-		doc.specialty.toLowerCase().includes(searchTerm.toLowerCase())
+		(doc.name || "").toLowerCase().includes(searchTerm.toLowerCase()) || 
+		(doc.specialty || "").toLowerCase().includes(searchTerm.toLowerCase())
 	);
 
 	const totalPages = Math.ceil(filteredDoctors.length / doctorsPerPage);
@@ -184,6 +283,7 @@ const handleBooking = async (e: React.FormEvent) => {
   setSubmitting(true);
 
   try {
+    const uniqueSpecialties = ["All Specialties", ...Array.from(new Set(doctors.map(doc => doc.specialty || "")))].filter(Boolean);
     const existing = await checkAvailability(Number(selectedDoctor.id), formData.date, formData.time);
     const isSlotTaken = existing && existing.length > 0 && existing.id !== editId;
 
@@ -427,29 +527,40 @@ const handleBooking = async (e: React.FormEvent) => {
 							<label className="text-sm font-bold text-[#1E3A5F] mb-3 block flex items-center gap-2">
 							<Clock size={16} className="text-blue-500" /> Available Slots
 							</label>
-							<div className="grid grid-cols-2 gap-2">
-							{timeSlots.map(slot => {
-                                const isBooked = bookedSlots.includes(slot) && (!editId || formData.time !== slot);
-                                return (
-								<button
-									key={slot}
-									type="button"
-									disabled={isBooked}
-									onClick={() => {
-									    setFormData({...formData, time: slot});
-									}}
-									className={`py-3 rounded-xl text-[13px] font-bold transition-all border ${
-									    isBooked
-                                        ? "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
-                                        : formData.time === slot
-									    ? "bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-md shadow-blue-900/20 scale-[1.02]" 
-									    : "bg-white text-slate-600 border-slate-200 hover:border-[#1E3A5F]"
-									}`}
-								>
-									{slot} {isBooked && <span className="text-[9px] uppercase tracking-widest block font-black text-rose-400 mt-0.5">Booked</span>}
-								</button>
-							)})}
-							</div>
+							
+							{dayOffMessage ? (
+								<div className="p-4 bg-orange-50 border border-orange-200 rounded-xl text-center">
+									<p className="text-sm font-bold text-orange-600">{dayOffMessage}</p>
+								</div>
+							) : timeSlots.length === 0 ? (
+								<div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-center">
+									<p className="text-sm font-bold text-slate-500">No slots available for this date.</p>
+								</div>
+							) : (
+								<div className="grid grid-cols-2 gap-2">
+								{timeSlots.map(slot => {
+									const isBooked = bookedSlots.includes(slot) && (!editId || formData.time !== slot);
+									return (
+									<button
+										key={slot}
+										type="button"
+										disabled={isBooked}
+										onClick={() => {
+											setFormData({...formData, time: slot});
+										}}
+										className={`py-3 rounded-xl text-[13px] font-bold transition-all border ${
+											isBooked
+											? "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
+											: formData.time === slot
+											? "bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-md shadow-blue-900/20 scale-[1.02]" 
+											: "bg-white text-slate-600 border-slate-200 hover:border-[#1E3A5F]"
+										}`}
+									>
+										{formatTime(slot)} {isBooked && <span className="text-[9px] uppercase tracking-widest block font-black text-rose-400 mt-0.5">Booked</span>}
+									</button>
+								)})}
+								</div>
+							)}
 						</div>
 
 						<div>

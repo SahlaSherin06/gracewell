@@ -178,9 +178,15 @@ export default function DoctorAppointmentsPage() {
 
   return (
     <div className="flex w-full h-screen bg-slate-50 overflow-hidden relative">
-      {/* ── APPOINTMENT DETAILS SIDE PANEL (RIGHT) ── */}
       {isDrawerOpen && (
-        <div className="w-[360px] lg:w-[400px] shrink-0 bg-white border-l border-slate-200 h-full overflow-hidden flex flex-col shadow-[-4px_0_24px_rgba(0,0,0,0.02)] animate-in slide-in-from-right duration-300 z-10 transition-all order-last">
+        <>
+          {/* Mobile Overlay */}
+          <div 
+            className="fixed inset-0 bg-slate-900/20 z-40 lg:hidden backdrop-blur-sm transition-opacity" 
+            onClick={() => setIsDrawerOpen(false)} 
+          />
+          {/* Drawer */}
+          <div className="absolute inset-y-0 right-0 z-50 w-[90%] sm:w-[360px] lg:w-[400px] lg:static lg:z-auto shrink-0 bg-white border-l border-slate-200 h-full overflow-hidden flex flex-col shadow-2xl lg:shadow-[-4px_0_24px_rgba(0,0,0,0.02)] animate-in slide-in-from-right duration-300 transition-all order-last">
           <div className="p-6 border-b border-slate-100 flex items-center justify-between shrink-0">
             <h2 className="text-lg font-black text-slate-800">Appointment Details</h2>
             <button onClick={() => setIsDrawerOpen(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
@@ -191,7 +197,11 @@ export default function DoctorAppointmentsPage() {
           <div className="flex-1 overflow-y-auto p-6 space-y-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {/* Patient Info */}
             <div className="text-center space-y-3">
-              <PatientAvatar name={selectedAppt?.patientName} className="w-24 h-24 rounded-[2rem] mx-auto ring-4 ring-blue-50 text-3xl" />
+              <img
+                src={selectedAppt?.patientImage || "https://cdn-icons-png.flaticon.com/512/149/149071.png"}
+                className="w-24 h-24 rounded-[2rem] mx-auto object-cover ring-4 ring-blue-50 shadow-md"
+                alt={selectedAppt?.patientName || "patient"}
+              />
               <div>
                 <h3 className="text-xl font-bold text-slate-800">{selectedAppt?.patientName}</h3>
                 <p className="text-sm text-slate-400 font-medium">Patient ID: #PAT-{selectedAppt?.id}</p>
@@ -264,10 +274,11 @@ export default function DoctorAppointmentsPage() {
             </div>
           </div>
         </div>
+        </>
       )}
 
       {/* ── MAIN CONTENT ── */}
-      <div className="flex-1 h-screen overflow-y-auto p-4 md:p-8 transition-all duration-300 relative bg-slate-50 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <div className="flex-1 min-w-0 h-screen overflow-y-auto p-4 md:p-8 transition-all duration-300 relative bg-slate-50 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <div className="max-w-7xl mx-auto space-y-6">
         
         {/* HEADER SECTION */}
@@ -277,7 +288,7 @@ export default function DoctorAppointmentsPage() {
             <p className="text-slate-500 text-sm">Manage, filter and update patient schedules</p>
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 w-full md:w-auto">
              <div className="relative flex-1 md:w-80">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                 <input 
@@ -292,7 +303,7 @@ export default function DoctorAppointmentsPage() {
         </div>
 
         {/* QUICK STATS CARDS */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <QuickStat title="Total" value={appointments.length} icon={<Users size={20}/>} color="blue" />
           <QuickStat title="Today" value={appointments.filter(a => a.date === todayStr).length} icon={<Calendar size={20}/>} color="violet" />
           <QuickStat title="Pending" value={appointments.filter(a => a.status === "Pending").length} icon={<Clock size={20}/>} color="amber" />
@@ -318,121 +329,237 @@ export default function DoctorAppointmentsPage() {
 
         {/* APPOINTMENT LIST TABLE-LIKE VIEW */}
         <div
-          className={`bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden transition-opacity duration-200 ${
+          className={`transition-opacity duration-200 ${
             isFading ? "opacity-0" : "opacity-100"
           }`}
         >
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead className="bg-slate-50/50 border-b border-slate-100">
-                <tr>
-                  <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest">Patient</th>
-                  <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest">Schedule</th>
-                  <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest">Status</th>
-                  <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-50">
-                {paginatedData.map((appt) => {
-                  const isHighlighted = activeHighlightId && String(appt.id) === String(activeHighlightId);
-                  return (
-                  <tr
-                    key={appt.id}
-                    className={`group transition-colors duration-1000 ease-out ${
-                      isHighlighted
-                        ? "bg-blue-50/70 hover:bg-blue-50/70"
-                        : "hover:bg-slate-50/50"
-                    }`}
-                  >
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <PatientAvatar name={appt.patientName} className="w-10 h-10 rounded-full ring-2 ring-slate-100 text-sm" />
-                        <div>
-                          <p className="font-bold text-slate-800 text-sm">{appt.patientName}</p>
-                          <p className="text-[11px] text-slate-400 flex items-center gap-1"><Phone size={10}/> {appt.phone || "No phone"}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <p className="text-sm font-semibold text-slate-700">{appt.date}</p>
-                      <p className="text-xs text-slate-400">{appt.time}</p>
-                    </td>
-                    <td className="px-6 py-4">
-                      <StatusBadge status={appt.status} />
-                    </td>
-                    <td className="px-6 py-4 text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        {appt.status === "Pending" && (
-                          <>
-                            <button 
-                              onClick={(e) => { e.stopPropagation(); handleStatusUpdate(appt.id, "Accepted"); }}
-                              className="px-3 py-1.5 bg-emerald-50 text-emerald-600 rounded-lg hover:bg-emerald-600 hover:text-white transition-all flex items-center gap-1.5 text-xs font-bold"
-                            >
-                              <CheckCircle size={14} /> Accept
-                            </button>
-                            <button 
-                              onClick={(e) => { e.stopPropagation(); openDrawer(appt); setNoteMode(true); }}
-                              className="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-all flex items-center gap-1.5 text-xs font-bold"
-                            >
-                              Note
-                            </button>
-                          </>
-                        )}
-                        {appt.status === "Accepted" && (
-                            <button 
-                              onClick={(e) => { e.stopPropagation(); router.push(`/doctor/prescription/${appt.id}`); }}
-                              className="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-all flex items-center gap-1.5 text-xs font-bold shadow-sm"
-                            >
-                              <FileText size={14} /> Prescribe
-                            </button>
-                        )}
-                        <button 
-                          onClick={(e) => { e.stopPropagation(); openDrawer(appt); }}
-                          className="p-2 bg-slate-100 text-slate-600 rounded-lg hover:bg-[#1E3A5F] hover:text-white transition-all"
-                        >
-                          <Eye size={16} />
-                        </button>
-                      </div>
-                    </td>
+          {/* DESKTOP TABLE */}
+          <div className="hidden md:block bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[700px]">
+                <thead className="bg-slate-50/50 border-b border-slate-100">
+                  <tr>
+                    <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest">Patient</th>
+                    <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest">Schedule</th>
+                    <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest">Status</th>
+                    <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest text-right">Actions</th>
                   </tr>
-                )})}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-50">
+                  {paginatedData.map((appt) => {
+                    const isHighlighted = activeHighlightId && String(appt.id) === String(activeHighlightId);
+                    return (
+                    <tr
+                      key={appt.id}
+                      className={`group transition-colors duration-1000 ease-out ${
+                        isHighlighted
+                          ? "bg-blue-50/70 hover:bg-blue-50/70"
+                          : "hover:bg-slate-50/50"
+                      }`}
+                    >
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-3">
+                          <img
+                            src={appt.patientImage || "https://cdn-icons-png.flaticon.com/512/149/149071.png"}
+                            className="w-10 h-10 rounded-full object-cover ring-2 ring-slate-100 shadow-sm"
+                            alt={appt.patientName || "patient"}
+                          />
+                          <div>
+                            <p className="font-bold text-slate-800 text-sm">{appt.patientName}</p>
+                            <p className="text-[11px] text-slate-400 flex items-center gap-1"><Phone size={10}/> {appt.phone || "No phone"}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <p className="text-sm font-semibold text-slate-700">{appt.date}</p>
+                        <p className="text-xs text-slate-400">{appt.time}</p>
+                      </td>
+                      <td className="px-6 py-4">
+                        <StatusBadge status={appt.status} />
+                      </td>
+                      <td className="px-6 py-4 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          {appt.status === "Pending" && (
+                            <>
+                              <button 
+                                onClick={(e) => { e.stopPropagation(); handleStatusUpdate(appt.id, "Accepted"); }}
+                                className="px-3 py-1.5 bg-emerald-50 text-emerald-600 rounded-lg hover:bg-emerald-600 hover:text-white transition-all flex items-center gap-1.5 text-xs font-bold"
+                              >
+                                <CheckCircle size={14} /> Accept
+                              </button>
+                              <button 
+                                onClick={(e) => { e.stopPropagation(); openDrawer(appt); setNoteMode(true); }}
+                                className="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-all flex items-center gap-1.5 text-xs font-bold"
+                              >
+                                Note
+                              </button>
+                            </>
+                          )}
+                          {appt.status === "Accepted" && (
+                              <button 
+                                onClick={(e) => { e.stopPropagation(); router.push(`/doctor/prescription/${appt.id}`); }}
+                                className="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-all flex items-center gap-1.5 text-xs font-bold shadow-sm"
+                              >
+                                <FileText size={14} /> Prescribe
+                              </button>
+                          )}
+                          <button 
+                            onClick={(e) => { e.stopPropagation(); openDrawer(appt); }}
+                            className="p-2 bg-slate-100 text-slate-600 rounded-lg hover:bg-[#1E3A5F] hover:text-white transition-all"
+                          >
+                            <Eye size={16} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  )})}
+                </tbody>
+              </table>
+            </div>
+
+            {/* EMPTY STATE - DESKTOP */}
+            {paginatedData.length === 0 && (
+              <div className="py-20 text-center border-t border-slate-100">
+                <div className="bg-slate-50 w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4">
+                  <Search className="text-slate-300" />
+                </div>
+                <p className="text-slate-500 font-bold">No appointments found</p>
+                <p className="text-slate-400 text-sm">Try adjusting your filters or search query</p>
+              </div>
+            )}
+
+            {/* PAGINATION - DESKTOP */}
+            {totalPages > 1 && (
+              <div className="px-6 py-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
+                <p className="text-xs text-slate-500 font-medium">Page {currentPage} of {totalPages}</p>
+                <div className="flex gap-2">
+                  <button 
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(p => p - 1)}
+                    className="px-4 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold disabled:opacity-50"
+                  >
+                    Prev
+                  </button>
+                  <button 
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage(p => p + 1)}
+                    className="px-4 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold disabled:opacity-50"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* EMPTY STATE */}
-          {paginatedData.length === 0 && (
-            <div className="py-20 text-center">
-              <div className="bg-slate-50 w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4">
-                <Search className="text-slate-300" />
-              </div>
-              <p className="text-slate-500 font-bold">No appointments found</p>
-              <p className="text-slate-400 text-sm">Try adjusting your filters or search query</p>
-            </div>
-          )}
+          {/* MOBILE CARD VIEW */}
+          <div className="md:hidden flex flex-col gap-4">
+            {paginatedData.map((appt) => {
+              const isHighlighted = activeHighlightId && String(appt.id) === String(activeHighlightId);
+              return (
+                <div 
+                  key={appt.id} 
+                  className={`p-5 rounded-2xl border transition-colors duration-1000 ease-out shadow-sm ${
+                    isHighlighted ? "bg-blue-50/70 border-blue-200" : "bg-white border-slate-100 hover:bg-slate-50/50"
+                  }`}
+                  onClick={() => openDrawer(appt)}
+                >
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={appt.patientImage || "https://cdn-icons-png.flaticon.com/512/149/149071.png"}
+                        className="w-12 h-12 rounded-full object-cover ring-2 ring-slate-100 shadow-sm shrink-0"
+                        alt={appt.patientName || "patient"}
+                      />
+                      <div>
+                        <p className="font-bold text-slate-800">{appt.patientName}</p>
+                        <p className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5"><Phone size={10}/> {appt.phone || "No phone"}</p>
+                      </div>
+                    </div>
+                    <StatusBadge status={appt.status} />
+                  </div>
+                  
+                  <div className="flex flex-col gap-2 mb-4 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                    <div className="flex justify-between items-center">
+                      <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Date</p>
+                      <p className="text-sm font-semibold text-slate-700">{appt.date}</p>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Time</p>
+                      <p className="text-sm font-semibold text-slate-700">{appt.time}</p>
+                    </div>
+                  </div>
 
-          {/* PAGINATION */}
-          {totalPages > 1 && (
-            <div className="px-6 py-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
-              <p className="text-xs text-slate-500 font-medium">Page {currentPage} of {totalPages}</p>
-              <div className="flex gap-2">
-                <button 
-                  disabled={currentPage === 1}
-                  onClick={() => setCurrentPage(p => p - 1)}
-                  className="px-4 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold disabled:opacity-50"
-                >
-                  Prev
-                </button>
-                <button 
-                  disabled={currentPage === totalPages}
-                  onClick={() => setCurrentPage(p => p + 1)}
-                  className="px-4 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold disabled:opacity-50"
-                >
-                  Next
-                </button>
+                  <div className="flex flex-col sm:flex-row items-stretch gap-2.5">
+                    {appt.status === "Pending" && (
+                      <div className="flex gap-2">
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); handleStatusUpdate(appt.id, "Accepted"); }}
+                          className="flex-1 py-2.5 bg-emerald-50 text-emerald-600 rounded-xl hover:bg-emerald-600 hover:text-white transition-all flex justify-center items-center gap-1.5 text-xs font-bold"
+                        >
+                          <CheckCircle size={14} /> Accept
+                        </button>
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); openDrawer(appt); setNoteMode(true); }}
+                          className="flex-1 py-2.5 bg-blue-50 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white transition-all flex justify-center items-center gap-1.5 text-xs font-bold"
+                        >
+                          Note
+                        </button>
+                      </div>
+                    )}
+                    {appt.status === "Accepted" && (
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); router.push(`/doctor/prescription/${appt.id}`); }}
+                          className="w-full py-2.5 bg-blue-50 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white transition-all flex justify-center items-center gap-1.5 text-xs font-bold shadow-sm"
+                        >
+                          <FileText size={14} /> Prescribe
+                        </button>
+                    )}
+                    <button 
+                      onClick={(e) => { e.stopPropagation(); openDrawer(appt); }}
+                      className="w-full py-2.5 bg-slate-100 text-slate-600 rounded-xl hover:bg-[#1E3A5F] hover:text-white transition-all text-xs font-bold flex justify-center items-center gap-1.5"
+                    >
+                      <Eye size={14} /> View Details
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* EMPTY STATE - MOBILE */}
+            {paginatedData.length === 0 && (
+              <div className="py-16 text-center bg-white rounded-[2rem] border border-slate-200 shadow-sm">
+                <div className="bg-slate-50 w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-4">
+                  <Search className="text-slate-300" />
+                </div>
+                <p className="text-slate-500 font-bold">No appointments found</p>
+                <p className="text-slate-400 text-sm">Try adjusting your filters</p>
               </div>
-            </div>
-          )}
+            )}
+
+            {/* PAGINATION - MOBILE */}
+            {totalPages > 1 && (
+              <div className="px-2 py-4 flex items-center justify-between">
+                <p className="text-xs text-slate-500 font-medium">Page {currentPage} of {totalPages}</p>
+                <div className="flex gap-2">
+                  <button 
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(p => p - 1)}
+                    className="px-4 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold disabled:opacity-50"
+                  >
+                    Prev
+                  </button>
+                  <button 
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage(p => p + 1)}
+                    className="px-4 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold disabled:opacity-50"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -470,7 +597,7 @@ function StatusBadge({ status }: { status: string }) {
     Cancelled: "bg-slate-100 text-slate-500 border border-slate-200",
   };
   return (
-    <span className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${styles[status] || "bg-slate-100 text-slate-500"}`}>
+    <span className={`inline-block px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider whitespace-nowrap ${styles[status] || "bg-slate-100 text-slate-500"}`}>
       {status || "Unknown"}
     </span>
   );

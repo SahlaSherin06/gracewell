@@ -6,7 +6,7 @@ import Link from "next/link"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { getAllDoctors } from "@/lib/api"
-import { Doctor } from "@/types/docter"
+import { Doctor } from "@/types/doctor"
 import { Search } from "lucide-react"
 
 if (typeof window !== "undefined") {
@@ -40,10 +40,10 @@ export default function DoctorsPage() {
   }, [])
 
   const filteredDoctors = doctors.filter((dr) => {
-    const matchesFilter = filter === "All" || dr.specialty.toLowerCase() === filter.toLowerCase()
+    const matchesFilter = filter === "All" || (dr.specialty || "").toLowerCase() === filter.toLowerCase()
     const matchesSearch =
-      dr.name.toLowerCase().includes(search.toLowerCase()) ||
-      dr.specialty.toLowerCase().includes(search.toLowerCase())
+      (dr.name || "").toLowerCase().includes(search.toLowerCase()) ||
+      (dr.specialty || "").toLowerCase().includes(search.toLowerCase())
 
     return matchesFilter && matchesSearch
   })
@@ -171,8 +171,8 @@ export default function DoctorsPage() {
               >
                 <div className="relative aspect-[4/5] w-full bg-slate-100">
                   <Image
-                    src={dr.image}
-                    alt={dr.name}
+                    src={dr.image || "/default.png"}
+                    alt={dr.name || "Doctor"}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"

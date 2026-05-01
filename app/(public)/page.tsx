@@ -3,7 +3,7 @@
 
 // import { useState, useEffect } from "react";
 // import { getAllDoctors } from "@/lib/api";
-// import { Doctor } from "@/types/docter";
+// import { Doctor } from "@/types/doctor";
 
 // import { ScrollTrigger } from "gsap/ScrollTrigger";
 // import gsap from "gsap";
@@ -37,7 +37,7 @@
 
 import { useState, useEffect } from "react";
 import { getAllDoctors } from "@/lib/api";
-import { Doctor } from "@/types/docter";
+import { Doctor } from "@/types/doctor";
 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";

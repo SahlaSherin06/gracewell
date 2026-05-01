@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { useAuth } from "@/context/authContext";
-import { getAppointmentsByPatient, getAllDoctors } from "@/lib/api";
+import { getAppointmentsByPatient, getAllDoctors, getPrescriptionsByPatient } from "@/lib/api";
 import {
   Calendar,
   Stethoscope,
@@ -12,7 +12,9 @@ import {
   ClipboardList,
   Clock,
   CheckCircle2,
-  FileText
+  FileText,
+  ArrowRight,
+  Search
 } from "lucide-react";
 import gsap from "gsap";
 
@@ -22,6 +24,9 @@ export default function MedicalHistoryPage() {
   const [loading, setLoading] = useState(true);
   const [appointments, setAppointments] = useState<any[]>([]);
   const [doctors, setDoctors] = useState<any[]>([]);
+  
+  const [searchDoctor, setSearchDoctor] = useState("");
+  const [searchDate, setSearchDate] = useState("");
 
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -31,9 +36,10 @@ export default function MedicalHistoryPage() {
 
       setLoading(true);
 
-      const [apps, docs] = await Promise.all([
+      const [apps, docs, rxs] = await Promise.all([
         getAppointmentsByPatient(user.id),
         getAllDoctors(),
+        getPrescriptionsByPatient(user.id)
       ]);
 
       const history = apps.filter((app: any) => app.status?.toLowerCase() === "completed");
@@ -41,7 +47,15 @@ export default function MedicalHistoryPage() {
       // Sort by date descending
       history.sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-      setAppointments(history);
+      // Attach prescription
+      const historyWithRx = history.map((app: any) => {
+        return {
+          ...app,
+          rx: rxs.find((r: any) => r.appointmentId === app.id) || null
+        }
+      });
+
+      setAppointments(historyWithRx);
       setDoctors(docs);
 
       setLoading(false);
@@ -64,6 +78,14 @@ export default function MedicalHistoryPage() {
     return doctors.find((d) => d.id == doctorId);
   };
 
+  const filteredAppointments = appointments.filter((app) => {
+    const doc = getDoctor(app.doctorId);
+    const docName = doc?.name ? `dr. ${doc.name.toLowerCase()}` : "";
+    const matchesDoctor = docName.includes(searchDoctor.toLowerCase());
+    const matchesDate = searchDate ? app.date === searchDate : true;
+    return matchesDoctor && matchesDate;
+  });
+
   if (!user) {
     return (
       <div className="h-screen flex items-center justify-center bg-[#F7FAFF]">
@@ -84,6 +106,38 @@ export default function MedicalHistoryPage() {
       </div>
 
       <div className="max-w-4xl mx-auto">
+        
+        {/* FILTERS */}
+        <div className="flex flex-col md:flex-row gap-4 mb-8">
+          <div className="relative flex-1">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#3B72A4]" size={20} />
+            <input 
+              type="text" 
+              placeholder="Search by doctor name..." 
+              value={searchDoctor}
+              onChange={(e) => setSearchDoctor(e.target.value)}
+              className="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-[#E6EEF8] bg-white text-[#18345E] font-bold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm"
+            />
+          </div>
+          <div className="relative md:w-64">
+            <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-[#3B72A4]" size={20} />
+            <input 
+              type="date" 
+              value={searchDate}
+              onChange={(e) => setSearchDate(e.target.value)}
+              className="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-[#E6EEF8] bg-white text-[#18345E] font-bold outline-none focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm"
+            />
+          </div>
+          {(searchDoctor || searchDate) && (
+            <button 
+              onClick={() => { setSearchDoctor(""); setSearchDate(""); }}
+              className="px-6 py-3.5 rounded-2xl font-bold bg-white border border-[#E6EEF8] text-slate-500 hover:bg-slate-50 hover:text-slate-700 transition-all shadow-sm"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20">
             <Loader2 className="w-10 h-10 animate-spin text-[#2E5E94] mb-4" />
@@ -99,12 +153,22 @@ export default function MedicalHistoryPage() {
               You don't have any completed appointments yet. Past visits and their prescriptions will appear here.
             </p>
           </div>
+        ) : filteredAppointments.length === 0 ? (
+          <div className="bg-white rounded-3xl p-12 text-center border border-gray-100 shadow-sm flex flex-col items-center">
+            <div className="w-24 h-24 bg-rose-50 text-rose-300 rounded-full flex items-center justify-center mb-6">
+              <Search size={40} />
+            </div>
+            <h3 className="text-2xl font-bold text-[#1E3A5F]">No Matches Found</h3>
+            <p className="text-gray-500 mt-2 max-w-sm mx-auto font-medium">
+              We couldn't find any medical records matching your search filters. Try adjusting them.
+            </p>
+          </div>
         ) : (
           <div className="space-y-6 relative" ref={containerRef}>
             {/* Timeline line connecting items */}
             <div className="absolute left-[3.5rem] top-8 bottom-8 w-0.5 bg-gradient-to-b from-[#b2c8df] via-[#e2eaf4] to-transparent hidden md:block z-0"></div>
 
-            {appointments.map((app) => {
+            {filteredAppointments.map((app) => {
               const doc = getDoctor(app.doctorId);
               
               const dateObj = new Date(app.date);
@@ -173,27 +237,51 @@ export default function MedicalHistoryPage() {
                     {/* Medical Details Grid */}
                     <div className="grid md:grid-cols-2 gap-5">
                       <div className="bg-[#F8FAFC] border border-gray-100 rounded-2xl p-5 hover:bg-white hover:shadow-md hover:border-[#E2EAF4] transition-all duration-300 group/box">
-                        <h4 className="flex items-center gap-2 text-[#18345E] font-bold text-sm mb-3 uppercase tracking-wide">
-                          <div className="p-1.5 bg-blue-100/50 rounded-lg text-[#3B72A4] group-hover/box:bg-[#1E3A5F] group-hover/box:text-white transition-colors">
-                            <Activity size={16} />
-                          </div>
-                          Diagnosis
+                        <h4 className="flex items-center justify-between text-[#18345E] font-bold text-sm mb-3 uppercase tracking-wide">
+                          <span className="flex items-center gap-2">
+                            <div className="p-1.5 bg-blue-100/50 rounded-lg text-[#3B72A4] group-hover/box:bg-[#1E3A5F] group-hover/box:text-white transition-colors">
+                              <Activity size={16} />
+                            </div>
+                            Diagnosis
+                          </span>
                         </h4>
                         <p className="text-gray-600 font-semibold text-sm leading-relaxed whitespace-pre-wrap">
-                          {app.diagnosis || <span className="italic text-gray-400 font-medium">Diagnosis not recorded.</span>}
+                          {app.rx?.diagnosis || app.diagnosis || <span className="italic text-gray-400 font-medium">Diagnosis not recorded.</span>}
                         </p>
                       </div>
 
-                      <div className="bg-[#F8FAFC] border border-gray-100 rounded-2xl p-5 hover:bg-white hover:shadow-md hover:border-[#E2EAF4] transition-all duration-300 group/box">
-                        <h4 className="flex items-center gap-2 text-[#18345E] font-bold text-sm mb-3 uppercase tracking-wide">
-                          <div className="p-1.5 bg-indigo-100/50 rounded-lg text-indigo-600 group-hover/box:bg-indigo-600 group-hover/box:text-white transition-colors">
-                            <Pill size={16} />
-                          </div>
-                          Prescription
+                      <div className="bg-[#F8FAFC] border border-gray-100 rounded-2xl p-5 hover:bg-white hover:shadow-md hover:border-[#E2EAF4] transition-all duration-300 group/box flex flex-col">
+                        <h4 className="flex items-center justify-between text-[#18345E] font-bold text-sm mb-3 uppercase tracking-wide">
+                          <span className="flex items-center gap-2">
+                            <div className="p-1.5 bg-indigo-100/50 rounded-lg text-indigo-600 group-hover/box:bg-indigo-600 group-hover/box:text-white transition-colors">
+                              <Pill size={16} />
+                            </div>
+                            Prescription
+                          </span>
                         </h4>
-                        <p className="text-gray-600 font-semibold text-sm leading-relaxed whitespace-pre-wrap">
-                          {app.prescription || <span className="italic text-gray-400 font-medium">No prescription provided.</span>}
-                        </p>
+                        <div className="text-gray-600 font-semibold text-sm leading-relaxed whitespace-pre-wrap flex-1">
+                          {app.rx ? (
+                             <ul className="list-disc pl-5 space-y-1">
+                               {app.rx.medicines?.map((m: any, i: number) => (
+                                 <li key={i}>
+                                   <span className="font-bold text-slate-800">{m.name}</span> - {m.dosage} ({m.duration})
+                                 </li>
+                               ))}
+                             </ul>
+                          ) : (
+                             <span className="italic text-gray-400 font-medium">No prescription provided.</span>
+                          )}
+                        </div>
+                        {app.rx && (
+                          <div className="mt-4 pt-3 border-t border-gray-100/50">
+                            <button 
+                              onClick={() => window.location.href = `/prescription/${app.id}`}
+                              className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 transition-colors uppercase tracking-widest"
+                            >
+                              View Full Prescription <ArrowRight size={12} />
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
 

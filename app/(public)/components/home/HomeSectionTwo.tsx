@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { Stethoscope, ChevronRight, Award, Users, Activity, Star, MapPin, Phone, Clock } from "lucide-react";
-import { Doctor } from "@/types/docter";
+import { Doctor } from "@/types/doctor";
 
 gsap.registerPlugin(ScrollTrigger);
 

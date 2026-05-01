@@ -33,13 +33,24 @@ export default function PatientSidebar({
 
   // 🎬 DESKTOP ANIMATION ONLY
   useEffect(() => {
-    if (sidebarRef.current && window.innerWidth >= 768) {
-      gsap.to(sidebarRef.current, {
-        width: isOpen ? 256 : 80,
-        duration: 0.4,
-        ease: "power3.out",
-      });
-    }
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        if (sidebarRef.current) gsap.set(sidebarRef.current, { clearProps: "width" });
+      } else {
+        if (sidebarRef.current) {
+          gsap.to(sidebarRef.current, {
+            width: isOpen ? 256 : 80,
+            duration: 0.4,
+            ease: "power3.out",
+          });
+        }
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    handleResize();
+
+    return () => window.removeEventListener("resize", handleResize);
   }, [isOpen]);
 
   const menuItems = [
