@@ -1,29 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
-import {
-  Search,
-  Filter,
-  Calendar,
-  Activity,
-  CheckCircle2,
-  XCircle,
-  Clock,
-  Eye,
-  Edit,
-  Trash2,
-  ChevronRight,
-  Loader2,
-  CalendarDays,
-  UserCircle,
-  FileText,
-  X,
-  Stethoscope,
-  Phone,
-  Mail,
-  User,
-  MoreVertical
-} from "lucide-react";
+import  { useState, useEffect, useMemo } from "react";
+import { Search, Filter, Calendar, Activity, CheckCircle2, XCircle, Clock, Eye, Trash2, Loader2, CalendarDays, UserCircle,FileText, X, Stethoscope, Phone, Mail, User,} from "lucide-react";
 import { getAllAppointments, updateAppointmentStatus, deleteAppointment } from "@/lib/api";
 import { useRouter } from "next/navigation";
 

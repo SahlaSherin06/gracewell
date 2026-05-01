@@ -414,12 +414,12 @@ if (editId) {
       </div>
 
       {/* ✅ BUTTONS */}
-      <div className="flex gap-2 mt-2">
+      <div className="flex flex-wrap gap-2 mt-2">
         
         {/* SELECT DOCTOR */}
         <button 
           onClick={() => setSelectedDoctor(doc)}
-          className="text-xs bg-[#1E3A5F] text-white px-3 py-1.5 rounded-lg font-bold hover:bg-blue-600 transition-all"
+          className="text-xs bg-[#1E3A5F] text-white px-3 py-1.5 rounded-lg font-bold hover:bg-blue-600 transition-all flex-1 text-center min-w-[70px]"
         >
           Select
         </button>
@@ -427,9 +427,17 @@ if (editId) {
         {/* ✅ NEW: VIEW PROFILE */}
         <button
           onClick={() => router.push(`/doctors/${doc.id}`)}
-          className="text-xs border border-blue-200 text-blue-600 px-3 py-1.5 rounded-lg font-bold hover:bg-blue-50 transition-all"
+          className="text-xs border border-blue-200 text-blue-600 px-3 py-1.5 rounded-lg font-bold hover:bg-blue-50 transition-all flex-1 text-center min-w-[90px]"
         >
           View Profile
+        </button>
+
+        {/* ADD REVIEW */}
+        <button
+          onClick={() => router.push(`/doctors/${doc.id}#reviews`)}
+          className="text-xs border border-emerald-200 text-emerald-600 px-3 py-1.5 rounded-lg font-bold hover:bg-emerald-50 transition-all flex-1 text-center min-w-[90px]"
+        >
+          Add Review
         </button>
 
       </div>

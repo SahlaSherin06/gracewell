@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useAuth } from "@/context/authContext";
 import { useRouter } from "next/navigation";
-import { Calendar, Bell, ClipboardList, User, ArrowRight, Clock, ShieldCheck, Activity } from "lucide-react";
+import { Calendar, Bell, ClipboardList, User, Clock, Activity } from "lucide-react";
 import { getAppointmentsByPatient, getAllDoctors } from "@/lib/api";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";

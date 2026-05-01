@@ -3,16 +3,13 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useAuth } from "@/context/authContext";
-import { 
-  ArrowLeft, Pill, Stethoscope, Save, Printer, Plus, Trash2, 
-  Activity, FileSignature, CalendarDays
-} from "lucide-react";
+import {  ArrowLeft, Pill, Stethoscope, Save, Printer, Plus, Trash2,  Activity, FileSignature, CalendarDays} from "lucide-react";
 import { getAppointmentById, getPatientById, getPrescriptionByAppointmentId, createPrescription, updateAppointmentStatus } from "@/lib/api";
 
 export default function PrescriptionPage() {
-  const { id } = useParams(); // appointment id
+  const { id } = useParams(); 
   const router = useRouter();
-  const { user } = useAuth(); // doctor
+  const { user } = useAuth(); 
 
   const [appointment, setAppointment] = useState<any>(null);
 

@@ -3,19 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { getPatientById, getAppointmentsByPatient } from "@/lib/api";
-import {
-  FileText,
-  Phone,
-  Mail,
-  ChevronLeft,
-  CalendarDays,
-  Clock,
-  AlertCircle,
-  ExternalLink,
-  MapPin,
-  Activity,
-  HeartPulse,
-} from "lucide-react";
+import {  FileText,  Phone,  Mail,  ChevronLeft,  CalendarDays,  Clock,  AlertCircle,  ExternalLink,  MapPin,  Activity,  HeartPulse,} from "lucide-react";
 
 export default function PatientMedicalHistory() {
   const params = useParams();

@@ -30,7 +30,7 @@ export default function DoctorDashboard() {
       setAppointments(data);
       generateChartData(data);
 
-      // Stable "last 5" notifications (kept even if status changes later)
+      // Stable "last 5" notifications 
       setNotifications((prev) => {
         const existing = new Set(prev.map((n: any) => String(n.id)));
         const next = [...prev];

@@ -15,7 +15,7 @@ export default function DoctorLayout({
   const { user, loading } = useAuth();
   const router = useRouter();
 
-  // ✅ PROTECTION LOGIC
+  // PROTECTION LOGIC
   useEffect(() => {
     if (loading) return;
 
@@ -53,6 +53,5 @@ export default function DoctorLayout({
       </main>
 
     </div>
-    //  </ProtectedRoute>
   );
 }

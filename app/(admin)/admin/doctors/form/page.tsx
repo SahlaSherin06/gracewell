@@ -4,7 +4,6 @@ import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, Upload, Loader2, Save, Shield } from "lucide-react";
 import { createDoctor, getDoctorById, replaceDoctor } from "@/lib/api";
-import type { Doctor } from "@/types/doctor";
 
 function DoctorFormContent() {
   const router = useRouter();

@@ -14,35 +14,49 @@ export default function Footer() {
   const footerRef = useRef(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-     
-      gsap.from(".footer-col", {
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: "top 90%",
-        }
-      })
+    // Refresh ScrollTrigger after a slight delay to account for dynamic content layout shifts (e.g. Doctors Grid)
+    const timeout = setTimeout(() => {
+      ScrollTrigger.refresh()
+    }, 800)
 
-      // Stagger social icons
-      gsap.from(".social-icon", {
-        scale: 0,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.1,
-        ease: "back.out(1.7)",
-        scrollTrigger: {
-          trigger: ".social-container",
-          start: "top 95%",
+    const ctx = gsap.context(() => {
+      gsap.fromTo(".footer-col", 
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: "top 95%",
+            toggleActions: "play none none none"
+          }
         }
-      })
+      )
+
+      gsap.fromTo(".social-icon", 
+        { scale: 0.5, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "back.out(1.5)",
+          scrollTrigger: {
+            trigger: ".social-container",
+            start: "top 95%",
+            toggleActions: "play none none none"
+          }
+        }
+      )
     }, footerRef)
 
-    return () => ctx.revert()
+    return () => {
+      clearTimeout(timeout)
+      ctx.revert()
+    }
   }, [])
 
   return (

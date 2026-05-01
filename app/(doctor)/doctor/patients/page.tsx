@@ -3,18 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/context/authContext";
 import { getAppointmentsByDoctor, getPatientsByDoctor } from "@/lib/api";
-import {
-  Users,
-  Search,
-  Phone,
-  Mail,
-  ArrowRight,
-  Calendar,
-  Clock3,
-  Stethoscope,
-  History,
-  MoreVertical,
-} from "lucide-react";
+import {  Users,  Search,  Phone,  Mail,  ArrowRight,  Calendar,  Clock3,  Stethoscope,  History,MoreVertical,} from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function MyPatientsPage() {

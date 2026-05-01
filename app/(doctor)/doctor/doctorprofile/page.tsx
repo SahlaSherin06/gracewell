@@ -3,11 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/authContext";
 import { getDoctorById, updateDoctor } from "@/lib/api";
-import { 
-  Building2, GraduationCap, Award, Clock, Star, 
-  MapPin, Mail, AlertTriangle, ShieldCheck, Contact,
-  Edit3, Save, X, Plus, Trash2, Camera, Lock
-} from "lucide-react";
+import {   Building2, GraduationCap, Award, Clock, Star,   MapPin, Mail,  ShieldCheck, Contact,  Edit3, Save, X, Plus,  Camera, Lock} from "lucide-react";
 
 export default function DoctorProfile() {
   const { user } = useAuth();
@@ -350,20 +346,33 @@ export default function DoctorProfile() {
                  <div className="flex items-center gap-2"><Star size={20} className="text-[#1E3A5F]" /> Patient Reviews</div>
                  {isEditing && <span className="text-[10px] font-black uppercase text-rose-500 bg-rose-50 px-2 py-1 rounded"><Lock size={10} className="inline mr-1" /> System Locked</span>}
                </h2>
-               {doctor.reviews?.length > 0 ? (
-                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                   {doctor.reviews.map((rev: string, i: number) => (
-                     <div key={i} className="bg-slate-50 p-5 rounded-2xl border border-slate-100">
-                        <div className="flex gap-1 mb-3">
-                          {[1,2,3,4,5].map(s => <Star key={s} size={14} className="fill-amber-400 text-amber-400" />)}
-                        </div>
-                        <p className="text-sm font-medium text-slate-600 italic">"{rev}"</p>
-                     </div>
-                   ))}
-                 </div>
-               ) : (
-                 <p className="text-sm text-slate-400">No reviews yet.</p>
-               )}
+{doctor.reviews?.length > 0 ? (
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    {doctor.reviews.map((rev: any, i: number) => (
+      <div key={i} className="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+        <div className="flex gap-1 mb-3">
+          {[1,2,3,4,5].map((s) => (
+            <Star
+              key={s}
+              size={14}
+              className={`${
+                s <= rev.rating
+                  ? "fill-amber-400 text-amber-400"
+                  : "text-slate-300"
+              }`}
+            />
+          ))}
+        </div>
+
+        <p className="text-sm font-medium text-slate-600 italic">
+          "{rev.text}"
+        </p>
+      </div>
+    ))}
+  </div>
+) : (
+  <p className="text-sm text-slate-400">No reviews yet.</p>
+)}
                {isEditing && <p className="text-xs text-slate-400 mt-4 bg-slate-100 p-2 border border-slate-200 rounded text-center">Reviews cannot be edited manually. They are exclusively sourced via post-appointment systems.</p>}
              </div>
 

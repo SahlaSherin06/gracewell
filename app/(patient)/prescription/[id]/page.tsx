@@ -3,15 +3,13 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useAuth } from "@/context/authContext";
-import { 
-  ArrowLeft, Pill, Stethoscope, Printer, Activity, FileSignature, CalendarDays
-} from "lucide-react";
+import {  ArrowLeft, Pill, Stethoscope, Printer, Activity, FileSignature, CalendarDays} from "lucide-react";
 import { getAppointmentById, getPatientById, getPrescriptionByAppointmentId } from "@/lib/api";
 
 export default function PatientPrescriptionViewer() {
-  const { id } = useParams(); // appointment id
+  const { id } = useParams();
   const router = useRouter();
-  const { user } = useAuth(); // patient
+  const { user } = useAuth();
 
   const [appointment, setAppointment] = useState<any>(null);
   const [rx, setRx] = useState<any>(null);

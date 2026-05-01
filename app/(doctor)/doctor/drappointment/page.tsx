@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/context/authContext";
 import { useRouter, useSearchParams } from "next/navigation";
-import { getAppointmentsByDoctor, updateAppointmentStatus, updateAppointmentNote, getUserById} from "@/lib/api";
+import { getAppointmentsByDoctor, updateAppointmentStatus, getUserById} from "@/lib/api";
 import { Search, Calendar, Clock, Phone, CheckCircle, Eye, FileText, X, Users} from "lucide-react";
 
 type AppointmentStatus = "Pending" | "Completed" | "Cancelled" | "Accepted";

@@ -3,10 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/authContext";
 import { useRouter } from "next/navigation";
-import { 
-  FileText, Search, ChevronRight, FileSignature, 
-  Clock, CalendarDays, Activity, FilePlus 
-} from "lucide-react";
+import {  FileText, Search, ChevronRight, FileSignature,  Clock, CalendarDays, Activity, FilePlus } from "lucide-react";
 
 import { getPrescriptionsByDoctor, getPatientById, getAppointmentsByDoctor } from "@/lib/api";
 

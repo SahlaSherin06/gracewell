@@ -15,7 +15,7 @@ export default function AdminLayout({
   const { user, loading } = useAuth();
   const router = useRouter();
 
-  // ✅ PROTECTION LOGIC
+  //  PROTECTION LOGIC
   useEffect(() => {
     if (loading) return;
 
@@ -59,22 +59,3 @@ export default function AdminLayout({
   );
 }
 
-/*
-Recommended Folder Structure:
-
-app/
- ├── admin/
- │    ├── layout.tsx
- │    ├── dashboard/page.tsx
- │    ├── doctors/page.tsx
- │    ├── patients/page.tsx
- │    ├── appointments/page.tsx
- │    ├── departments/page.tsx
- │    ├── schedules/page.tsx
- │    ├── prescriptions/page.tsx
- │    ├── billing/page.tsx
- │    ├── reports/page.tsx
- │    ├── notifications/page.tsx
- │    ├── profile/page.tsx
- │    └── settings/page.tsx
-*/

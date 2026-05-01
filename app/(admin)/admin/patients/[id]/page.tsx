@@ -2,21 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  Mail,
-  Phone,
-  MapPin,
-  Droplet,
-  Stethoscope,
-  FileText,
-  Clock,
-  Activity,
-  Calendar,
-  Download,
-  Loader2,
-  Printer
-} from "lucide-react";
+import { ArrowLeft,  Mail,  Phone,  MapPin,  Droplet, Stethoscope,FileText,  Clock,  Activity,  Loader2,  Printer} from "lucide-react";
 import { getPatientById, getAppointmentsByPatient, getPrescriptionsByPatient } from "@/lib/api";
 
 export default function PatientDetailsPage() {

@@ -3,19 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useAuth } from "@/context/authContext";
 import { getAppointmentsByPatient, getAllDoctors, getPrescriptionsByPatient } from "@/lib/api";
-import {
-  Calendar,
-  Stethoscope,
-  Activity,
-  Loader2,
-  Pill,
-  ClipboardList,
-  Clock,
-  CheckCircle2,
-  FileText,
-  ArrowRight,
-  Search
-} from "lucide-react";
+import {  Calendar,  Stethoscope,  Activity,  Loader2,  Pill,  ClipboardList,  Clock,  CheckCircle2,  FileText,  ArrowRight,  Search} from "lucide-react";
 import gsap from "gsap";
 
 export default function MedicalHistoryPage() {

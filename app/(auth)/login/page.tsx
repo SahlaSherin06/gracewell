@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { loginUser } from "@/lib/api";
 import { useAuth } from "@/context/authContext";
 import { toast } from "react-toastify";
 import Link from "next/link";

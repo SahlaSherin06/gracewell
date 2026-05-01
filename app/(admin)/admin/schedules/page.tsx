@@ -1,22 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import {
-  CalendarDays,
-  Clock,
-  User,
-  AlertCircle,
-  CheckCircle2,
-  XCircle,
-  Loader2,
-  Calendar,
-  Filter,
-  Search,
-  ChevronRight,
-  ChevronLeft,
-  UserCircle,
-  X
-} from "lucide-react";
+import { CalendarDays,  Clock,  User,  AlertCircle,  CheckCircle2,  XCircle,  Loader2,  Calendar,  Search,  ChevronRight,  ChevronLeft,  X} from "lucide-react";
 import { getAllDoctors, updateDoctor } from "@/lib/api";
 import { toast } from "react-toastify";
 
@@ -79,7 +64,7 @@ export default function AdminSchedulePage() {
             date: hol.date,
             reason: hol.reason,
             duration: hol.duration || 'Full Day',
-            status: hol.status || 'approved' // default to approved for old records
+            status: hol.status || 'approved' 
           });
         });
       }

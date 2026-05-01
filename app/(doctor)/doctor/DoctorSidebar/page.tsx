@@ -5,17 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  LayoutDashboard,
-  ClipboardList,
-  User,
-  LogOut,
-  Menu,
-  Hospital,
-  FileText,
-  Users,
-  CalendarDays,
-} from "lucide-react";
+import {  LayoutDashboard,  ClipboardList,  User,  LogOut,  Menu,  Hospital,  FileText,  Users,  CalendarDays,Building2,} from "lucide-react";
 import gsap from "gsap";
 import { useAuth } from "@/context/authContext";
 
@@ -61,6 +51,7 @@ export default function DoctorSidebar({
     { name: "Prescriptions", icon: FileText, path: "/doctor/prescription" },
     { name: "Schedule", icon: CalendarDays, path: "/doctor/schedule" },
     { name: "Profile", icon: User, path: "/doctor/doctorprofile" },
+    { name: "Back to home", icon: Building2, path: "/" },
   ];
 
   return (

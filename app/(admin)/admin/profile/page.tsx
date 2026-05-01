@@ -1,22 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  User,
-  Mail,
-  Phone,
-  MapPin,
-  Shield,
-  Key,
-  Eye,
-  EyeOff,
-  Save,
-  Loader2,
-  CheckCircle2,
-  Bell,
-  LogOut,
-  UserCircle
-} from "lucide-react";
+import {  User,  Mail,  Phone,  MapPin,  Shield,  Key,  Eye,  EyeOff,  Save,  Loader2,  CheckCircle2,  Bell,  LogOut,  UserCircle} from "lucide-react";
 import { toast } from "react-toastify";
 import { useAuth } from "@/context/authContext";
 
@@ -25,7 +10,7 @@ export default function AdminProfilePage() {
   
   // States
   const [loading, setLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState("personal"); // 'personal', 'security', 'notifications'
+  const [activeTab, setActiveTab] = useState("personal");
 
   // Form States
   const [formData, setFormData] = useState({

@@ -15,7 +15,7 @@ export default function PatientLayout({
   const { user, loading } = useAuth();
   const router = useRouter();
 
-  // ✅ PROTECTION LOGIC
+  //  PROTECTION LOGIC
   useEffect(() => {
     if (loading) return;
 

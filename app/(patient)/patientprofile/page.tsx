@@ -3,16 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/context/authContext";
 import { updatePatient } from "@/lib/api";
-import {
-  Phone,
-  MapPin,
-  Loader2,
-  Droplets,
-  VenusAndMars,
-  Eye,
-  EyeOff,
-  Shield,
-} from "lucide-react";
+import {  Phone,  MapPin,  Loader2,  Droplets,  VenusAndMars,  Eye,  EyeOff,Shield,} from "lucide-react";
 import gsap from "gsap";
 import { toast } from "react-toastify";
 

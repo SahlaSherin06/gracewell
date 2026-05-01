@@ -3,17 +3,13 @@
 
 	import { useState, useEffect, Suspense, useRef } from "react";
 	import { useRouter, useSearchParams } from "next/navigation";
-	import { 
-	Search, Calendar, Clock, User as UserIcon, Phone, 
-	ChevronLeft, ChevronRight, Stethoscope, Loader2, Edit3 
-	} from "lucide-react"; 
+	import { 	Search, Calendar, Clock, User as UserIcon, Phone,	ChevronLeft, ChevronRight, Stethoscope, Loader2, Edit3 } from "lucide-react"; 
 	import { toast } from "react-toastify";
 	import { getAllDoctors, createAppointment, checkAvailability, updateAppointment, getAppointmentsByPatient, getAppointmentsByDoctor } from "@/lib/api";
 	import { Doctor } from "@/types/doctor";
 	import { useAuth } from "@/context/authContext";
 	import gsap from "gsap";
 	import { ScrollTrigger } from "gsap/ScrollTrigger";
-	// import ProtectedRoute from "@/app/(public)/components/ProtectedRoute";
 
 	if (typeof window !== "undefined") {
 	gsap.registerPlugin(ScrollTrigger);
@@ -399,25 +395,34 @@ const handleBooking = async (e: React.FormEvent) => {
 			</p>
 			</div>
 
-			{/*  BUTTONS */}
-			<div className="flex flex-col sm:flex-row gap-2 mt-2">
-			
-			{/* SELECT DOCTOR */}
-			<button 
-				onClick={() => setSelectedDoctor(doc)}
-				className="text-xs bg-[#1E3A5F] text-white px-3 py-1.5 rounded-lg font-bold hover:bg-blue-600 transition-all"
-			>
-				Select
-			</button>
+      {/* ✅ BUTTONS */}
+      <div className="flex flex-wrap gap-2 mt-2">
+        
+        {/* SELECT DOCTOR */}
+        <button 
+          onClick={() => setSelectedDoctor(doc)}
+          className="text-xs bg-[#1E3A5F] text-white px-3 py-1.5 rounded-lg font-bold hover:bg-blue-600 transition-all flex-1 text-center min-w-[70px]"
+        >
+          Select
+        </button>
 
-			<button
-				onClick={() => router.push(`/doctors/${doc.id}`)}
-				className="text-xs border border-blue-200 text-blue-600 px-3 py-1.5 rounded-lg font-bold hover:bg-blue-50 transition-all"
-			>
-				View Profile
-			</button>
+        {/* ✅ NEW: VIEW PROFILE */}
+        <button
+          onClick={() => router.push(`/doctors/${doc.id}`)}
+          className="text-xs border border-blue-200 text-blue-600 px-3 py-1.5 rounded-lg font-bold hover:bg-blue-50 transition-all flex-1 text-center min-w-[90px]"
+        >
+          View Profile
+        </button>
 
-			</div>
+        {/* ADD REVIEW */}
+        <button
+          onClick={() => router.push(`/doctors/${doc.id}#reviews`)}
+          className="text-xs border border-emerald-200 text-emerald-600 px-3 py-1.5 rounded-lg font-bold hover:bg-emerald-50 transition-all flex-1 text-center min-w-[90px]"
+        >
+          Add Review
+        </button>
+
+      </div>
 		</div>
 	</div>
 	))}

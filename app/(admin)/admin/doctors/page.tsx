@@ -1,31 +1,10 @@
 "use client";
 
-import {
-  deleteDoctor,
-  getAllDoctors,
-} from "@/lib/api";
-import type { Doctor } from "@/types/doctor";
+import { deleteDoctor, getAllDoctors,} from "@/lib/api";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import {
-  Building2,
-  CalendarClock,
-  Eye,
-  Pencil,
-  Plus,
-  Search,
-  ShieldCheck,
-  Trash2,
-  Users,
-  X,
-  Clock,
-  Calendar as CalendarIcon,
-  Coffee,
-  AlertTriangle,
-  Loader2,
-  UserRound
-} from "lucide-react";
+import {  Building2,  CalendarClock,  Eye,  Pencil,  Plus,  Search,  ShieldCheck,  Trash2,  Users,X,Clock,Calendar as CalendarIcon,Coffee,AlertTriangle,Loader2,UserRound} from "lucide-react";
 
 const todayLabel = new Intl.DateTimeFormat("en-US", {
   weekday: "long",

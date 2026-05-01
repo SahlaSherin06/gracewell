@@ -1,10 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { 
-  Calendar as CalendarIcon, Clock, Users, CalendarDays,
-  Plus, Trash2, Settings, ChevronLeft, ChevronRight, X, UserX, AlertCircle, PlayCircle, Save
-} from "lucide-react";
+import {  Calendar as CalendarIcon, Clock, Users, CalendarDays, Plus, Trash2,  ChevronLeft, ChevronRight, X, UserX, AlertCircle, PlayCircle, Save} from "lucide-react";
 import { useAuth } from "@/context/authContext";
 import { getDoctorById, updateDoctor, getAppointmentsByDoctor } from "@/lib/api";
 import { toast } from "react-toastify";

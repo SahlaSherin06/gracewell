@@ -82,7 +82,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 if (!user) {
   const path = window.location.pathname;
 
-  if (path !== "/") {
+  const publicPaths = ["/", "/login", "/register", "/about", "/services", "/appointments", "/doctors"]; if (!publicPaths.includes(path) && !path.startsWith("/doctors/")) {
     router.replace("/login");
   }
 
@@ -132,3 +132,4 @@ export const useAuth = () => {
   if (!context) throw new Error("useAuth must be used within AuthProvider");
   return context;
 };
+

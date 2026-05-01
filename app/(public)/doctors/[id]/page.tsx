@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { Star } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { getAllDoctors } from "@/lib/api";
@@ -18,6 +19,7 @@ export default function DoctorDetailsPage() {
   const [doctor, setDoctor] = useState<any | null>(null);
   const [allDoctors, setAllDoctors] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [rating, setRating] = useState(5);
 
   // 1. Force Scroll to Top
   useEffect(() => {
@@ -90,8 +92,8 @@ export default function DoctorDetailsPage() {
         <section className="hero-section bg-white rounded-3xl p-8 shadow-sm flex flex-col md:flex-row gap-8 items-start border border-slate-100">
           <div className="relative w-full md:w-1/3 aspect-[4/5] rounded-2xl overflow-hidden shadow-md bg-slate-100">
             <Image 
-              src={doctor.image} 
-              alt={doctor.name} 
+              src={doctor.image || "https://via.placeholder.com/400x500?text=No+Image"} 
+              alt={doctor.name || "Doctor"} 
               fill 
               className="object-cover" 
               priority // High priority image loading
@@ -151,21 +153,100 @@ export default function DoctorDetailsPage() {
           <aside className="content-section space-y-8">
             <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
               <h2 className="text-xl font-bold mb-4">Available Timings</h2>
-              {doctor.availability?.map((slot: any, i: number) => (
-                <div key={i} className="flex justify-between border-b last:border-0 py-3 text-sm">
-                  <span className="font-bold text-slate-700">{slot.day}</span>
-                  <span className="text-blue-600 font-semibold">{slot.time}</span>
-                </div>
-              ))}
+              {doctor.scheduleConfig?.workingDays ? (
+                doctor.scheduleConfig.workingDays.map((day: string, i: number) => (
+                  <div key={i} className="flex justify-between border-b last:border-0 py-3 text-sm">
+                    <span className="font-bold text-slate-700">{day}</span>
+                    <span className="text-blue-600 font-semibold">
+                      {doctor.scheduleConfig.startTime} - {doctor.scheduleConfig.endTime}
+                    </span>
+                  </div>
+                ))
+              ) : (
+                doctor.availability?.map((slot: any, i: number) => (
+                  <div key={i} className="flex justify-between border-b last:border-0 py-3 text-sm">
+                    <span className="font-bold text-slate-700">{slot.day}</span>
+                    <span className="text-blue-600 font-semibold">{slot.time}</span>
+                  </div>
+                ))
+              )}
             </div>
             
-            <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+            <div id="reviews" className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
               <h2 className="text-xl font-bold mb-4">Patient Reviews</h2>
-              {doctor.reviews?.map((r: string, i: number) => (
-                <div key={i} className="mb-4 last:mb-0">
-                  <p className="text-sm italic text-slate-600 border-l-4 border-blue-500/20 pl-3">"{r}"</p>
+              
+              <div className="mb-6">
+                <div className="flex gap-1 mb-3">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      key={star}
+                      size={20}
+                      onClick={() => setRating(star)}
+                      className={`cursor-pointer transition-colors ${star <= rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`}
+                    />
+                  ))}
                 </div>
-              ))}
+                <textarea 
+                  id="review-input"
+                  rows={3} 
+                  placeholder="Write a review..." 
+                  className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500 transition-colors resize-none mb-3"
+                ></textarea>
+                <button 
+                  onClick={async () => {
+                    const input = document.getElementById("review-input") as HTMLTextAreaElement;
+                    const text = input.value.trim();
+                    if (!text) return;
+                    
+                    const newReview = { text, rating };
+                    const newReviews = [...(doctor.reviews || []), newReview];
+                    
+                    try {
+                      const res = await fetch(`http://localhost:5000/doctors/${doctor.id}`, {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ reviews: newReviews })
+                      });
+                      
+                      if (res.ok) {
+                        setDoctor({ ...doctor, reviews: newReviews });
+                        input.value = "";
+                        setRating(5);
+                      }
+                    } catch (err) {
+                      console.error("Failed to add review", err);
+                    }
+                  }}
+                  className="w-full bg-[#1E3A5F] text-white py-2 rounded-xl text-sm font-bold hover:bg-blue-800 transition-colors"
+                >
+                  Submit Review
+                </button>
+              </div>
+
+              <div className="space-y-4 max-h-[360px] overflow-y-auto pr-2 custom-scrollbar">
+                {doctor.reviews && doctor.reviews.length > 0 ? (
+                  doctor.reviews.map((r: any, i: number) => {
+                    const reviewText = typeof r === "string" ? r : r.text;
+                    const reviewRating = typeof r === "string" ? 5 : (r.rating || 5);
+                    return (
+                      <div key={i} className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <div className="flex gap-1 mb-2">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <Star
+                              key={star}
+                              size={14}
+                              className={star <= reviewRating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}
+                            />
+                          ))}
+                        </div>
+                        <p className="text-sm italic text-slate-600">"{reviewText}"</p>
+                      </div>
+                    );
+                  }).reverse()
+                ) : (
+                  <p className="text-sm text-slate-500 italic">No reviews yet. Be the first to add one!</p>
+                )}
+              </div>
             </div>
           </aside>
         </div>

@@ -3,19 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  LayoutDashboard,
-  CalendarPlus,
-  ClipboardList,
-  User,
-  Home,
-  LogOut,
-  Menu,
-  Hospital,
-  FileText,
-} from "lucide-react";
+import {  LayoutDashboard,  CalendarPlus,ClipboardList, User,  Home,  LogOut,  Menu,  Hospital,  FileText,} from "lucide-react";
 import gsap from "gsap";
-import { useAuth } from "@/context/authContext"; // ✅ ADDED
+import { useAuth } from "@/context/authContext"; 
 
 export default function PatientSidebar({
   isOpen,
@@ -26,12 +16,12 @@ export default function PatientSidebar({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { logout } = useAuth(); // ✅ ADDED
+  const { logout } = useAuth();
   const sidebarRef = useRef<HTMLDivElement>(null);
 
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // 🎬 DESKTOP ANIMATION ONLY
+  //  DESKTOP ANIMATION ONLY
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 768) {

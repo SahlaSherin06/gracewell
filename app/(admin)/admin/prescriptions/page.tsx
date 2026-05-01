@@ -1,25 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, Suspense } from "react";
-import {
-  Search,
-  Filter,
-  FileText,
-  Activity,
-  Calendar,
-  Eye,
-  Trash2,
-  Loader2,
-  Pill,
-  User,
-  Stethoscope,
-  Clock,
-  Printer,
-  X,
-  PlusCircle,
-  FileCheck2,
-  AlertCircle
-} from "lucide-react";
+import  { useState, useEffect, useMemo, Suspense } from "react";
+import {  Search,  FileText,  Calendar,  Eye,  Loader2,  Pill,  Stethoscope,  Clock,  FileCheck2,} from "lucide-react";
 import { getAllPrescriptions, getAllPatients } from "@/lib/api";
 import { useSearchParams } from "next/navigation";
 

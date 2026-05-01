@@ -2,34 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Search,
-  Filter,
-  Users,
-  UserPlus,
-  Activity,
-  MoreVertical,
-  Eye,
-  Edit,
-  Trash2,
-  FileText,
-  Calendar,
-  Clock,
-  MapPin,
-  Phone,
-  Mail,
-  Droplet,
-  Stethoscope,
-  X,
-  ChevronRight,
-  TrendingUp,
-  TrendingDown,
-  Loader2,
-  UserCircle,
-  ShieldCheck,
-  Save,
-  AlertTriangle
-} from "lucide-react";
+import {  Search,  Users,  UserPlus,  Activity,  Eye,  Trash2,  Calendar,  Phone,  Mail,  Droplet,  Loader2,  UserCircle,  ShieldCheck,AlertTriangle} from "lucide-react";
 import { getAllPatients, getAllAppointments, getAllPrescriptions, updatePatient } from "@/lib/api";
 
 const API = "http://localhost:5000";
@@ -117,7 +90,7 @@ export default function PatientsAdminPage() {
 
       return {
         ...patient,
-        status: patient.status || "Active", // Default to Active if not set
+        status: patient.status || "Active", 
         appointments: patientAppointments,
         prescriptions: patientPrescriptions,
         lastAppointment,
@@ -189,11 +162,6 @@ export default function PatientsAdminPage() {
               <p className="text-blue-100 font-medium">Manage and monitor patient records, medical histories, and upcoming visits.</p>
             </div>
             <div className="flex items-center gap-3">
-              {/* Export Data button removed as requested */}
-              {/* <button className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:from-blue-700 hover:to-indigo-700 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform hover:-translate-y-0.5">
-                <UserPlus className="w-4 h-4 mr-2" />
-                Add Patient
-              </button> */}
             </div>
           </div>
         </div>

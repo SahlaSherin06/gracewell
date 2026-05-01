@@ -2,20 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import { useParams, useRouter } from "next/navigation";
-import {
-  FileText,
-  Calendar,
-  Stethoscope,
-  User,
-  Activity,
-  AlertCircle,
-  FileCheck2,
-  Clock,
-  Pill,
-  Printer,
-  ArrowLeft,
-  Loader2
-} from "lucide-react";
+import {  FileText,  Calendar,  Stethoscope,  User,  Activity,  AlertCircle,  FileCheck2,  Clock,  Pill,  Printer,  ArrowLeft, Loader2} from "lucide-react";
 import { getAllPrescriptions, getPatientById } from "@/lib/api";
 
 function PrescriptionDetailsContent() {

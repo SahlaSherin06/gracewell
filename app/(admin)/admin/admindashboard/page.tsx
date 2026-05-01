@@ -2,40 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Users,
-  UserRound,
-  ClipboardList,
-  FileText,
-  Clock,
-  CheckCircle2,
-  TrendingUp,
-  Activity,
-  Calendar,
-  ChevronRight,
-  ArrowUpRight,
-  Stethoscope,
-  Loader2,
-  Shield
-} from "lucide-react";
-import {
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip as ReTooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-  PieChart,
-  Pie,
-  Cell,
-} from "recharts";
+import { Users, UserRound, ClipboardList, FileText, Clock, CheckCircle2, TrendingUp, Activity, Calendar, ChevronRight, ArrowUpRight, Stethoscope, Loader2, Shield} from "lucide-react";
+import { XAxis,YAxis,CartesianGrid,Tooltip as ReTooltip,ResponsiveContainer,AreaChart,Area,PieChart,Pie,Cell,} from "recharts";
 
 import { getAllDoctors, getAllPatients, getAllAppointments, getAllPrescriptions } from "@/lib/api";
 import { Appointment, AppointmentStatus } from "@/types/appointment";
 import { Prescription } from "@/types/prescription";
 import { Doctor } from "@/types/doctor";
-// Assume patient.ts exports Patient interface with id, name, email, etc.
 import { Patient } from "@/types/patient";
 
 type DashboardData = {
