@@ -96,9 +96,9 @@ export default function DoctorAppointmentsPage() {
       const matchesFilter = 
         filter === "all" ? true :
         filter === "today" ? appt.date === todayStr :
-        filter === "upcoming" ? (appt.date > todayStr && !["Cancelled", "Completed"].includes(appt.status)) :
+        filter === "upcoming" ? (appt.date >= todayStr && !["Cancelled", "Completed",].includes(appt.status)) :
         appt.status?.toLowerCase() === filter.toLowerCase();
-
+    
       return matchesSearch && matchesFilter;
     }).sort((a, b) => {
       const aCreated = a.createdAt ? new Date(a.createdAt).getTime() : 0;
@@ -116,6 +116,8 @@ export default function DoctorAppointmentsPage() {
       return bDate - aDate;
     });
   }, [appointments, searchQuery, filter, todayStr]);
+
+  console.log(filter,"this is filter")
 
   // ── LOGIC: PAGINATION ──
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);

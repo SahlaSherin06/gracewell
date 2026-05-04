@@ -236,7 +236,7 @@ export default function DoctorProfile() {
              )}
 
              {/* Availability */}
-             <div className="bg-[#1E3A5F] rounded-3xl p-6 md:p-8 shadow-xl shadow-blue-900/20 text-white relative overflow-hidden">
+             {/* <div className="bg-[#1E3A5F] rounded-3xl p-6 md:p-8 shadow-xl shadow-blue-900/20 text-white relative overflow-hidden">
                <div className="absolute top-0 right-0 p-6 opacity-10"><Clock size={100}/></div>
                <h2 className="text-lg font-black flex items-center gap-2 mb-6 relative z-10 text-white">
                  <Clock size={20} className="text-blue-300" /> Availability Outline
@@ -265,7 +265,7 @@ export default function DoctorProfile() {
                    </button>
                  )}
                </div>
-             </div>
+             </div> */}
           </div>
 
           {/* RIGHT COLUMN */}

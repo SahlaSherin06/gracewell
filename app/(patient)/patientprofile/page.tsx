@@ -384,7 +384,7 @@ export default function ProfilePage() {
                 label="Blood Group" 
                 value={formData.bloodGroup} 
                 onChange={(v: string) => setFormData((p) => ({ ...p, bloodGroup: v }))} 
-                options={["A+", "B+", "O+", "AB+"]} 
+                options={["A+", "B+", "O+", "AB+","A-","B-","O-","AB-"]} 
               />
               
               <SelectField 

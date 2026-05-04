@@ -205,7 +205,7 @@ export default function MedicalHistoryPage() {
                         </div>
                         <div className="pt-0.5">
                           <h3 className="text-xl font-bold text-[#18345E] leading-tight">
-                            {doc?.name ? `Dr. ${doc.name}` : "Doctor not assigned"}
+                            {doc?.name ? ` ${doc.name}` : "Doctor not assigned"}
                           </h3>
                           <p className="text-[#3B72A4] font-semibold text-sm mt-1 mb-0.5">
                             {doc?.specialization || "General"}

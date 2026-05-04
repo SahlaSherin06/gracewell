@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {  LayoutDashboard,  ClipboardList,  User,  LogOut,  Menu,  Hospital,  FileText,  Users,  CalendarDays,  Building2,  Stethoscope,} from "lucide-react";
+import {  LayoutDashboard,  ClipboardList,  User,  LogOut,  Menu,  Hospital,  FileText,  Users,  CalendarDays,  Home,  Stethoscope,} from "lucide-react";
 import gsap from "gsap";
 import { useAuth } from "@/context/authContext";
 
@@ -82,7 +82,7 @@ export default function AdminSidebar({
     },
     {
   name: "Back to Home",
-  icon: Building2,
+  icon: Home,
   path: "/",
 },
   ];

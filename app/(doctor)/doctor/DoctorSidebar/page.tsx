@@ -51,7 +51,6 @@ export default function DoctorSidebar({
     { name: "Prescriptions", icon: FileText, path: "/doctor/prescription" },
     { name: "Schedule", icon: CalendarDays, path: "/doctor/schedule" },
     { name: "Profile", icon: User, path: "/doctor/doctorprofile" },
-    { name: "Back to home", icon: Building2, path: "/" },
   ];
 
   return (

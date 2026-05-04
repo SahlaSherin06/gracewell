@@ -1,7 +1,8 @@
 "use client";
 
 import  { useState, useEffect, useMemo } from "react";
-import { Search, Filter, Calendar, Activity, CheckCircle2, XCircle, Clock, Eye, Trash2, Loader2, CalendarDays, UserCircle,FileText, X, Stethoscope, Phone, Mail, User,} from "lucide-react";
+import { Search, Filter, Calendar, Activity, CheckCircle2, XCircle, Clock, Eye, Trash2, Loader2, CalendarDays, UserCircle,FileText, X, Stethoscope, Phone, Mail, User,
+} from "lucide-react";
 import { getAllAppointments, updateAppointmentStatus, deleteAppointment } from "@/lib/api";
 import { useRouter } from "next/navigation";
 

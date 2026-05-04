@@ -6,7 +6,7 @@ import { Users, UserRound, ClipboardList, FileText, Clock, CheckCircle2, Trendin
 import { XAxis,YAxis,CartesianGrid,Tooltip as ReTooltip,ResponsiveContainer,AreaChart,Area,PieChart,Pie,Cell,} from "recharts";
 
 import { getAllDoctors, getAllPatients, getAllAppointments, getAllPrescriptions } from "@/lib/api";
-import { Appointment, AppointmentStatus } from "@/types/appointment";
+import { Appointment } from "@/types/appointment";
 import { Prescription } from "@/types/prescription";
 import { Doctor } from "@/types/doctor";
 import { Patient } from "@/types/patient";

@@ -96,6 +96,57 @@
       "status": "Pending",
       "updatedAt": "2026-05-01T07:03:12.693Z",
       "createdAt": "2026-05-01T07:03:12.693Z"
+    },
+    {
+      "id": "5530",
+      "patientId": "2e7d",
+      "patientName": "Saniya",
+      "patientEmail": "saniya@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-05-02",
+      "time": "11:00",
+      "reason": "headache",
+      "phone": "8956324512",
+      "appointmentType": "Normal",
+      "status": "Accepted",
+      "updatedAt": "2026-05-02T04:33:28.754Z",
+      "createdAt": "2026-05-02T04:33:28.754Z"
+    },
+    {
+      "id": "37c8",
+      "patientId": "bd71",
+      "patientName": "Adil ",
+      "patientEmail": "adil@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-05-21",
+      "time": "14:00",
+      "reason": "dfhjadggfaduyjhm",
+      "phone": "8952198562",
+      "appointmentType": "Normal",
+      "status": "Completed",
+      "updatedAt": "2026-05-02T06:05:45.390Z",
+      "createdAt": "2026-05-02T06:05:45.390Z"
+    },
+    {
+      "id": "856c",
+      "patientId": "bd71",
+      "patientName": "Adil ",
+      "patientEmail": "adil@gmail.com",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-05-16",
+      "time": "17:00",
+      "reason": "dackajgdfcbjkamn ",
+      "phone": "8451298546",
+      "appointmentType": "Normal",
+      "status": "Completed",
+      "updatedAt": "2026-05-02T06:06:11.058Z",
+      "createdAt": "2026-05-02T06:06:11.058Z"
     }
   ],
   "patients": [
@@ -131,7 +182,9 @@
       "age": "20",
       "gender": "Female",
       "phone": "9975103234",
-      "dob": "8522-02-05"
+      "dob": "8522-02-05",
+      "address": "KALPETTA , WAYANAD",
+      "bloodGroup": "O+"
     }
   ],
   "doctors": [
@@ -176,10 +229,7 @@
           "time": "2:00 PM – 6:00 PM"
         }
       ],
-      "reviews": [
-        "Very friendly and professional doctor.",
-        "The best cardiologist I've visited in years."
-      ],
+      "reviews": [],
       "handlesEmergency": true,
       "phone": "9975103234",
       "region": "sfgfdbdb",
@@ -239,8 +289,6 @@
         }
       ],
       "reviews": [
-        "Extremely knowledgeable and patient.",
-        "Saved my mother from a severe migraine condition.",
         {
           "text": "a good doctor i ever  seen",
           "rating": 5
@@ -267,7 +315,7 @@
             "id": 1777616959508,
             "date": "2026-05-01",
             "reason": "headache",
-            "status": "pending"
+            "status": "approved"
           },
           {
             "id": 1777617024929,
@@ -309,8 +357,6 @@
         }
       ],
       "reviews": [
-        "Great surgeon, my knee replacement was successful.",
-        "Very approachable doctor.",
         "i like this doctor"
       ],
       "handlesEmergency": true
@@ -342,10 +388,7 @@
           "time": "10:00 AM – 04:00 PM"
         }
       ],
-      "reviews": [
-        "Kids love her! Very gentle.",
-        "Understands pediatric needs perfectly."
-      ],
+      "reviews": [],
       "handlesEmergency": true
     },
     {
@@ -377,10 +420,7 @@
           "time": "10:00 AM – 02:00 PM"
         }
       ],
-      "reviews": [
-        "World-class treatment.",
-        "Very professional and precise."
-      ],
+      "reviews": [],
       "handlesEmergency": true
     },
     {
@@ -408,10 +448,7 @@
           "time": "09:00 AM – 01:00 PM"
         }
       ],
-      "reviews": [
-        "Fixed my chronic sinus issue.",
-        "Very patient in explaining the procedure."
-      ],
+      "reviews": [],
       "handlesEmergency": false,
       "email": "priya@gmail.com",
       "password": "asdfg",
@@ -444,10 +481,7 @@
           "time": "09:00 AM – 06:00 PM"
         }
       ],
-      "reviews": [
-        "Always listens to concerns.",
-        "Highly recommended for family care."
-      ],
+      "reviews": [],
       "handlesEmergency": false
     },
     {
@@ -480,6 +514,37 @@
         "Great bedside manner."
       ],
       "handlesEmergency": true
+    },
+    {
+      "id": "1dbb",
+      "name": "Dr Salah",
+      "email": "salah@gmail.com",
+      "password": "asdfg",
+      "specialty": "asas",
+      "qualification": "MBBS, MD ",
+      "exp": "9+ years",
+      "phone": "9975103234",
+      "hospital": "Gracewell Hospital",
+      "bio": "jxjsxkncbh",
+      "image": "https://i.pinimg.com/736x/a6/37/af/a637af58eac0458a1d28b5e403206911.jpg",
+      "education": [],
+      "experience": [],
+      "availability": [],
+      "reviews": [],
+      "scheduleConfig": {
+        "workingDays": [
+          "Tuesday",
+          "Wednesday",
+          "Friday",
+          "Saturday"
+        ],
+        "startTime": "09:00",
+        "endTime": "18:00",
+        "slotDuration": 45,
+        "breaks": [],
+        "holidays": [],
+        "blockedSlots": []
+      }
     }
   ],
   "prescriptions": [
@@ -606,6 +671,58 @@
           "dosage": "1-1-1",
           "duration": "3 Days",
           "instruction": "Empty Stomach"
+        }
+      ]
+    },
+    {
+      "id": "2b6f",
+      "appointmentId": "856c",
+      "patientId": "bd71",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "date": "2026-05-02",
+      "diagnosis": "jfhvwouvcj,",
+      "symptoms": "kdcjdkcjsc",
+      "advice": "jnsdjcsdc ncnkdsc,",
+      "followUp": "2026-05-09",
+      "medicines": [
+        {
+          "name": "cacadcdc",
+          "dosage": "0-0-1",
+          "duration": "1 Week",
+          "instruction": "After Food"
+        },
+        {
+          "name": "dacnmbdckj",
+          "dosage": "0-0-1",
+          "duration": "1 Week",
+          "instruction": "Before Food"
+        },
+        {
+          "name": "cvjk,dnc ",
+          "dosage": "SOS",
+          "duration": "1 Week",
+          "instruction": "Empty Stomach"
+        }
+      ]
+    },
+    {
+      "id": "9041",
+      "appointmentId": "37c8",
+      "patientId": "bd71",
+      "doctorId": "2",
+      "doctorName": "Dr. Sarah Thomas",
+      "date": "2026-05-02",
+      "diagnosis": "cxzc",
+      "symptoms": "dfgh",
+      "advice": "xcxvcb",
+      "followUp": "",
+      "medicines": [
+        {
+          "name": "dfggh",
+          "dosage": "1-1-1",
+          "duration": "sdf",
+          "instruction": "Before Food"
         }
       ]
     }

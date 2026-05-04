@@ -122,7 +122,7 @@ export default function DoctorDashboard() {
     localStorage.setItem("processed_notifs", JSON.stringify(updated));
     const n = notifications.find((x: any) => String(x.id) === String(id));
     if (n?.type === "leave") {
-      router.push(`/doctor/doctorschedule`);
+      router.push(`/doctor/schedule`);
     } else {
       const targetFilter = n?.status || "Pending";
       router.push(`/doctor/drappointment?filter=${targetFilter}&highlight=${id}`);
@@ -162,9 +162,6 @@ export default function DoctorDashboard() {
     },
   ];
 
-  const handleNextClick = () => {
-    router.push("/doctor/drappointment");
-  };
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {

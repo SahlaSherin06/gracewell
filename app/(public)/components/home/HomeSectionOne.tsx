@@ -184,7 +184,7 @@ gsap.fromTo(
                 <div className="hero-buttons flex flex-wrap gap-4">
 
                   <Link
-                    href="/login"
+                    href="/appointments"
                     className="group bg-white text-[#1E3A5F] px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl flex items-center gap-2"
                   >
                     Book Appointment

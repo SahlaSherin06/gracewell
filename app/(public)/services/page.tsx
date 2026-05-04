@@ -220,7 +220,7 @@ useLayoutEffect(() => {
         <div className="cta-content max-w-4xl mx-auto text-center text-white">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">Ready to start your healing journey?</h2>
           <p className="text-xl mb-10 text-blue-100">Our team of expert doctors is here to provide you with the best medical care.</p>
-  <Link href="/login">
+  <Link href="/appointments">
     <button className="group bg-blue-600 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-blue-700 transition-all transform hover:scale-105 shadow-xl">
       Book Appointment
     </button>
