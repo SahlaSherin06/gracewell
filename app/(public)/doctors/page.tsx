@@ -82,20 +82,24 @@ export default function DoctorsPage() {
         ease: "power2.out"
       })
 
-      const cards = gsap.utils.toArray(".dr-card")
+      const cards = gsap.utils.toArray(".dr-card", containerRef.current)
       cards.forEach((card: any) => {
-        gsap.from(card, {
-          y: 60,
-          opacity: 0,
-          scale: 0.95,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 90%",
-            toggleActions: "play none none none"
+        gsap.fromTo(
+          card,
+          { y: 24, scale: 0.98 },
+          {
+            y: 0,
+            scale: 1,
+            duration: 0.5,
+            ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 96%",
+              once: true
+            }
           }
-        })
+        )
       })
     }, containerRef)
 
@@ -103,7 +107,7 @@ export default function DoctorsPage() {
   }, [loading])
 
   return (
-    <main ref={containerRef} className="min-h-screen bg-[#F8FAFC]">
+    <main ref={containerRef} className="min-h-screen bg-[#F8FAFC] overflow-x-hidden">
       {/* HERO SECTION */}
       <section className="relative h-[400px] flex items-center justify-center overflow-hidden">
         <Image

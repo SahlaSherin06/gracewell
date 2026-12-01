@@ -21,33 +21,33 @@ export default function Footer() {
 
     const ctx = gsap.context(() => {
       gsap.fromTo(".footer-col", 
-        { y: 40, opacity: 0 },
+        { y: 24 },
         {
           y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
+          duration: 0.6,
+          stagger: 0.1,
           ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: footerRef.current,
-            start: "top 95%",
-            toggleActions: "play none none none"
+            start: "top 98%",
+            once: true
           }
         }
       )
 
       gsap.fromTo(".social-icon", 
-        { scale: 0.5, opacity: 0 },
+        { scale: 0.85 },
         {
           scale: 1,
-          opacity: 1,
-          duration: 0.5,
-          stagger: 0.1,
+          duration: 0.4,
+          stagger: 0.08,
           ease: "back.out(1.5)",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: ".social-container",
-            start: "top 95%",
-            toggleActions: "play none none none"
+            start: "top 98%",
+            once: true
           }
         }
       )

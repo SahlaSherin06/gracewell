@@ -57,20 +57,20 @@ gsap.fromTo(
 
   /* SECTION REVEAL */
 
-  gsap.utils.toArray(".animate-section").forEach((section:any)=>{
+  gsap.utils.toArray(".animate-section", container.current).forEach((section:any)=>{
 
     gsap.fromTo(
       section,
-      { y: 80, opacity: 0 },
+      { y: 28 },
       {
         y: 0,
-        opacity: 1,
-        duration: 1,
+        duration: 0.7,
         ease: "power3.out",
+        clearProps: "transform",
         scrollTrigger: {
           trigger: section,
-          start: "top 85%",
-          toggleActions: "play none none none"
+          start: "top 95%",
+          once: true
         }
       }
     );
@@ -83,16 +83,17 @@ gsap.fromTo(
 
       gsap.fromTo(
         cards,
-        { y: 60, opacity: 0 },
+        { y: 20 },
         {
           y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.2,
+          duration: 0.5,
+          stagger: 0.1,
           ease: "power2.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: section,
-            start: "top 85%",
+            start: "top 95%",
+            once: true
           }
         }
       );
@@ -104,36 +105,46 @@ gsap.fromTo(
 
   /* IMAGE ZOOM ANIMATION */
 
-  gsap.utils.toArray("section img").forEach((img:any)=>{
+  gsap.utils.toArray("section img", container.current).forEach((img:any)=>{
 
-    gsap.from(img,{
-      scale:1.1,
-      duration:1.4,
-      ease:"power2.out",
-      scrollTrigger:{
-        trigger:img,
-        start:"top 85%"
+    gsap.fromTo(
+      img,
+      { scale: 1.06 },
+      {
+        scale: 1,
+        duration: 1,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: img,
+          start: "top 95%",
+          once: true
+        }
       }
-    })
+    );
 
   });
   /* TEXT REVEAL */
 
-  gsap.utils.toArray("h2, h3, p:not(.hero-text)").forEach((text:any)=>{
+  gsap.utils.toArray("h2, h3, p:not(.hero-text)", container.current).forEach((text:any)=>{
 
-    gsap.from(text,{
-      y:30,
-      opacity:0,
-      duration:0.6,
-      ease:"power2.out",
-      scrollTrigger:{
-        trigger:text,
-        start:"top 95%",
-        toggleActions: "play none none none"
+    gsap.fromTo(
+      text,
+      { y: 16 },
+      {
+        y: 0,
+        duration: 0.5,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: text,
+          start: "top 96%",
+          once: true
+        }
       }
-    })
+    );
 
-  })
+  });
 
 
   setTimeout(()=>{

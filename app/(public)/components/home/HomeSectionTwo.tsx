@@ -19,22 +19,22 @@ export default function HomeSectionTwo({ doctors, loading }: HomeSectionTwoProps
   const container = useRef(null);
 
 useGSAP(() => {
+  if (loading) return;
 
-  /* SECTION REVEAL  */
-  gsap.utils.toArray(".animate-section").forEach((section: any) => {
-
+  /* SECTION REVEAL */
+  gsap.utils.toArray(".animate-section", container.current).forEach((section: any) => {
     gsap.fromTo(
       section,
-      { y: 80, opacity: 0 },
+      { y: 28 },
       {
         y: 0,
-        opacity: 1,
-        duration: 1,
+        duration: 0.6,
         ease: "power3.out",
+        clearProps: "transform",
         scrollTrigger: {
           trigger: section,
-          start: "top 88%",
-          toggleActions: "play none none none"
+          start: "top 95%",
+          once: true
         }
       }
     );
@@ -43,67 +43,55 @@ useGSAP(() => {
     const cards = section.querySelectorAll(".group, .testimonial-card, .stat-card");
 
     if (cards.length > 0) {
-      gsap.from(cards, {
-        y: 60,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 85%",
+      gsap.fromTo(
+        cards,
+        { y: 20 },
+        {
+          y: 0,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 95%",
+            once: true
+          }
         }
-      });
+      );
     }
-
-  });
-  /* TEXT ANIMATION */
-  gsap.utils.toArray("h2, h3, p").forEach((text: any) => {
-    gsap.from(text, {
-      y: 30,
-      opacity: 0,
-      duration: 0.6,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: text,
-        start: "top 92%",
-      },
-    });
   });
 
-  /* STATS COUNTER  */
-  gsap.utils.toArray(".stat-card").forEach((card: any) => {
-
-    const stat = card.querySelector(".text-3xl");
-
+  /* STATS COUNTER */
+  gsap.utils.toArray(".stat-card", container.current).forEach((card: any) => {
+    const stat = card.querySelector(".text-2xl, .text-3xl");
     if (!stat) return;
-
-    const value = parseInt(stat.innerText);
+    const value = parseInt(stat.innerText, 10);
+    if (Number.isNaN(value)) return;
 
     gsap.fromTo(
       stat,
       { innerText: 0 },
       {
         innerText: value,
-        duration: 2.5,
+        duration: 2,
         snap: { innerText: 1 },
         ease: "power1.out",
         scrollTrigger: {
           trigger: card,
-          start: "top 90%",
+          start: "top 95%",
+          once: true
         },
         onUpdate: function () {
           stat.innerText = Math.floor(stat.innerText) + "+";
         }
       }
     );
-
   });
-
 
   setTimeout(() => {
     ScrollTrigger.refresh();
-  }, 500);
+  }, 300);
 
 }, { scope: container, dependencies: [loading] });
 
