@@ -60,32 +60,28 @@ export default function AppointmentDetails() {
         const leftItems = leftRef.current?.children;
         const rightItems = rightRef.current?.children;
 
-        tl.from(containerRef.current, {
-          opacity: 0,
-          duration: 0.4,
-        });
-
         if (leftItems && leftItems.length > 0) {
-          tl.from(leftItems, {
-            y: 40,
-            opacity: 0,
-            duration: 0.6,
-            stagger: 0.15,
+          tl.fromTo(leftItems, { y: 20 }, {
+            y: 0,
+            duration: 0.5,
+            stagger: 0.1,
             ease: "power3.out",
+            clearProps: "transform",
           });
         }
 
         if (rightItems && rightItems.length > 0) {
-          tl.from(
+          tl.fromTo(
             rightItems,
+            { y: 20 },
             {
-              x: 40,
-              opacity: 0,
-              duration: 0.6,
-              stagger: 0.15,
+              y: 0,
+              duration: 0.5,
+              stagger: 0.1,
               ease: "power3.out",
+              clearProps: "transform",
             },
-            "-=0.4"
+            "-=0.3"
           );
         }
       }, containerRef);
@@ -130,7 +126,7 @@ export default function AppointmentDetails() {
   return (
     <div
       ref={containerRef}
-      className="min-h-screen bg-slate-50 px-4 py-8 md:px-6 lg:px-8 relative"
+      className="min-h-screen bg-slate-50 px-1 sm:px-4 py-4 sm:py-8 md:px-6 lg:px-8 relative overflow-x-hidden"
     >
       {showCancelModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/20 backdrop-blur-sm px-4 animate-in fade-in duration-200">
@@ -151,9 +147,9 @@ export default function AppointmentDetails() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
 
         {/* LEFT */}
-        <div ref={leftRef} className="lg:col-span-2 space-y-6">
+        <div ref={leftRef} className="lg:col-span-2 space-y-6 min-w-0">
 
-          <div className="bg-gradient-to-r from-[#1E3A5F] to-blue-600 text-white p-8 rounded-[2rem] shadow-lg shadow-blue-900/20">
+          <div className="bg-gradient-to-r from-[#1E3A5F] to-blue-600 text-white p-5 sm:p-8 rounded-2xl sm:rounded-[2rem] shadow-lg shadow-blue-900/20">
             <h2 className="text-lg font-medium mb-3 opacity-90">Appointment Overview</h2>
 
             <h3 className="text-xl font-semibold tracking-tight">
@@ -244,14 +240,14 @@ export default function AppointmentDetails() {
             </h3>
 
             <div className="space-y-3 text-sm text-slate-600 font-medium">
-              <p className="flex gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-100">
-                <User size={16} className="text-blue-500"/> {user?.name}
+              <p className="flex gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-100 break-words">
+                <User size={16} className="text-blue-500 shrink-0"/> <span className="min-w-0 break-words">{user?.name}</span>
+              </p>
+              <p className="flex gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-100 break-all">
+                <Mail size={16} className="text-blue-500 shrink-0"/> <span className="min-w-0 break-all">{user?.email}</span>
               </p>
               <p className="flex gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-100">
-                <Mail size={16} className="text-blue-500"/> {user?.email}
-              </p>
-              <p className="flex gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-100">
-                <Phone size={16} className="text-blue-500"/> {appointment.phone || "N/A"}
+                <Phone size={16} className="text-blue-500 shrink-0"/> <span>{appointment.phone || "N/A"}</span>
               </p>
             </div>
           </div>

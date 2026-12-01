@@ -43,7 +43,7 @@ export default function PatientLayout({
       {/*  MAIN CONTENT */}
       <main
         className={`
-            flex-1 p-4 sm:p-6 transition-all duration-300ml-0
+            flex-1 min-w-0 overflow-x-hidden p-3 pt-16 sm:p-6 sm:pt-16 md:pt-6 transition-all duration-300 ml-0
             ${isOpen ? "md:ml-[256px]" : "md:ml-[80px]"}
           `}
       >
