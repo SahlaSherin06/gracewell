@@ -222,36 +222,39 @@ function AppointmentContent() {
 
   // 3. GSAP Animation Effect
   useEffect(() => {
-    if (!loading && mounted) {
+    if (!loading && !userLoading && mounted) {
       const ctx = gsap.context(() => {
-        gsap.fromTo(headerRef.current, 
-          { y: -30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }
-        );
+        if (headerRef.current) {
+          gsap.fromTo(headerRef.current,
+            { y: -16 },
+            { y: 0, duration: 0.5, ease: "power3.out", clearProps: "transform" }
+          );
+        }
 
-        gsap.fromTo(sidebarRef.current, 
-          { x: 40, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)", scrollTrigger: {
-            trigger: sidebarRef.current,
-            start: "top 90%",
-          }}
-        );
+        if (sidebarRef.current) {
+          gsap.fromTo(sidebarRef.current,
+            { y: 16 },
+            { y: 0, duration: 0.5, ease: "power2.out", clearProps: "transform" }
+          );
+        }
 
-        gsap.fromTo(patientInfoRef.current,
-  { y: 30, opacity: 0, scale: 0.95 },
-  { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }
-);
+        if (patientInfoRef.current) {
+          gsap.fromTo(patientInfoRef.current,
+            { y: 16 },
+            { y: 0, duration: 0.5, ease: "power3.out", clearProps: "transform" }
+          );
+        }
 
-        if (!selectedDoctor) {
-          gsap.fromTo(".doctor-card", 
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, stagger: 0.1, duration: 0.5, ease: "power2.out" }
+        if (!selectedDoctor && cardsContainerRef.current) {
+          gsap.fromTo(".doctor-card",
+            { y: 16 },
+            { y: 0, stagger: 0.08, duration: 0.4, ease: "power2.out", clearProps: "transform" }
           );
         }
       });
       return () => ctx.revert();
     }
-  }, [loading, mounted]);
+  }, [loading, userLoading, mounted]);
 
   useEffect(() => {
   const saved = localStorage.getItem("appointment_temp");
@@ -293,7 +296,7 @@ const handleBooking = async (e: React.FormEvent) => {
 
   try {
     const existing = await checkAvailability(
-      Number(selectedDoctor.id),
+      selectedDoctor.id,
       formData.date,
       formData.time
     );
@@ -334,7 +337,7 @@ if (editId) {
     toast.success("Appointment booked!");
 
     // ✅ GO TO DASHBOARD
-    router.push("/patient/patientdashboard");
+    router.push("/patientdashboard");
 
   } catch {
     toast.error("Something went wrong");
@@ -353,7 +356,7 @@ if (editId) {
 
   return (
     // <ProtectedRoute>
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="min-h-screen bg-[#F8FAFC] overflow-x-hidden">
         {/* ALL YOUR UI SAME BELOW — NO CHANGES */}
         <div ref={headerRef} className="bg-[#1E3A5F] text-white py-14 px-6 relative overflow-hidden">
           <div className="absolute top-0 right-0 opacity-10 pointer-events-none">
@@ -501,6 +504,7 @@ if (editId) {
                     type="date" 
                     min={today}
                     required
+                    value={formData.date}
                     className="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl text-slate-900 font-semibold outline-none focus:border-blue-500 transition-all"
                     onChange={(e) => setFormData({...formData, date: e.target.value})}
                   />
@@ -592,6 +596,7 @@ if (editId) {
                   <input 
                     type="tel" required
                     placeholder="+91 00000 00000"
+                    value={formData.phone}
                     className="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl text-slate-900 font-semibold outline-none focus:border-blue-500"
                     onChange={(e) => setFormData({...formData, phone: e.target.value})}
                   />
@@ -603,6 +608,7 @@ if (editId) {
                   </label>
                   <textarea 
                     rows={3} required
+                    value={formData.reason}
                     className="w-full p-4 bg-slate-50 border border-slate-100 rounded-2xl text-slate-900 font-medium outline-none resize-none focus:border-blue-500"
                     placeholder="Tell us about your health concern..."
                     onChange={(e) => setFormData({...formData, reason: e.target.value})}

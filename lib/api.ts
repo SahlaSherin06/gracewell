@@ -177,7 +177,7 @@ export const updateAppointmentNote = async (id: number | string, doctorMessage: 
   return res.json();
 };
 
-export const checkAvailability = async (doctorId: number, date: string, time: string) => {
+export const checkAvailability = async (doctorId: number | string, date: string, time: string) => {
   const res = await fetch(`${API}/appointments?doctorId=${doctorId}&date=${date}&time=${time}`);
   return res.json();
 };
@@ -195,7 +195,7 @@ export const updateAppointment = async (id: string, data: any) => {
   return res.json();
 };
 
-export const getBookedSlots = async (doctorId: number, date: string) => {
+export const getBookedSlots = async (doctorId: number | string, date: string) => {
   const res = await fetch(`${API}/appointments?doctorId=${doctorId}&date=${date}`);
   return res.json();
 };

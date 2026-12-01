@@ -240,36 +240,39 @@
 
 	// 3. GSAP Animation Effect
 	useEffect(() => {
-		if (!loading && mounted) {
+		if (!loading && !userLoading && mounted) {
 			const ctx = gsap.context(() => {
-			gsap.fromTo(headerRef.current, 
-				{ y: -30, opacity: 0 },
-				{ y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }
-			);
+			if (headerRef.current) {
+				gsap.fromTo(headerRef.current,
+					{ y: -16 },
+					{ y: 0, duration: 0.5, ease: "power3.out", clearProps: "transform" }
+				);
+			}
 
-			gsap.fromTo(sidebarRef.current, 
-				{ x: 40, opacity: 0 },
-				{ x: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)", scrollTrigger: {
-					trigger: sidebarRef.current,
-					start: "top 90%",
-				}}
-			);
+			if (sidebarRef.current) {
+				gsap.fromTo(sidebarRef.current,
+					{ y: 16 },
+					{ y: 0, duration: 0.5, ease: "power2.out", clearProps: "transform" }
+				);
+			}
 
-			gsap.fromTo(patientInfoRef.current,
-	{ y: 30, opacity: 0, scale: 0.95 },
-	{ y: 0, opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }
-	);
+			if (patientInfoRef.current) {
+				gsap.fromTo(patientInfoRef.current,
+					{ y: 16 },
+					{ y: 0, duration: 0.5, ease: "power3.out", clearProps: "transform" }
+				);
+			}
 
-			if (!selectedDoctor) {
-				gsap.fromTo(".doctor-card", 
-					{ y: 20, opacity: 0 },
-					{ y: 0, opacity: 1, stagger: 0.1, duration: 0.5, ease: "power2.out" }
+			if (!selectedDoctor && cardsContainerRef.current) {
+				gsap.fromTo(".doctor-card",
+					{ y: 16 },
+					{ y: 0, stagger: 0.08, duration: 0.4, ease: "power2.out", clearProps: "transform" }
 				);
 			}
 			});
 			return () => ctx.revert();
 		}
-	}, [loading, mounted]);
+	}, [loading, userLoading, mounted]);
 
 const handleBooking = async (e: React.FormEvent) => {
   e.preventDefault();
@@ -280,8 +283,8 @@ const handleBooking = async (e: React.FormEvent) => {
 
   try {
     const uniqueSpecialties = ["All Specialties", ...Array.from(new Set(doctors.map(doc => doc.specialty || "")))].filter(Boolean);
-    const existing = await checkAvailability(Number(selectedDoctor.id), formData.date, formData.time);
-    const isSlotTaken = existing && existing.length > 0 && existing.id !== editId;
+    const existing = await checkAvailability(selectedDoctor.id, formData.date, formData.time);
+    const isSlotTaken = Array.isArray(existing) && existing.some((item: any) => String(item.id) !== String(editId));
 
     if (isSlotTaken) {
       toast.error("Slot already booked by someone else");
@@ -331,7 +334,7 @@ const handleBooking = async (e: React.FormEvent) => {
 
 	return (
 		// <ProtectedRoute>
-			<div className="min-h-screen bg-[#F8FAFC]">
+			<div className="min-h-screen bg-[#F8FAFC] overflow-x-hidden">
 			<div ref={headerRef} className="bg-[#1E3A5F] text-white py-14 px-6 relative overflow-hidden">
 				<div className="absolute top-0 right-0 opacity-10 pointer-events-none">
 					<Stethoscope size={200} />
