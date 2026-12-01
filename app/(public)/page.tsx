@@ -66,11 +66,16 @@ export default function Home() {
     }
 
 
-    // existing logic (unchanged)
-    getAllDoctors().then((data: Doctor[]) => { 
-      setDoctors(data.slice(0, 3)); 
-      setLoading(false); 
-    });
+    getAllDoctors()
+      .then((data: Doctor[]) => {
+        setDoctors(data.slice(0, 3));
+      })
+      .catch((error) => {
+        console.error("Failed to fetch doctors:", error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
 
   }, [user]);
 
