@@ -45,9 +45,6 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Gracewell Hospital",
   description: "Book appointments and manage your health easily",
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 export default function RootLayout({

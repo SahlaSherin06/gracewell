@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="gw-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A5F" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="gw-cross" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#EFF6FF" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#gw-bg)" />
+  <rect x="3" y="3" width="58" height="58" rx="15" stroke="#93C5FD" stroke-opacity="0.28" stroke-width="1.5" />
+
+  <path
+    d="M27 13C25.3431 13 24 14.3431 24 16V24H16C14.3431 24 13 25.3431 13 27V37C13 38.6569 14.3431 40 16 40H24V48C24 49.6569 25.3431 51 27 51H37C38.6569 51 40 49.6569 40 48V40H48C49.6569 40 51 38.6569 51 37V27C51 25.3431 49.6569 24 48 24H40V16C40 14.3431 38.6569 13 37 13H27Z"
+    fill="url(#gw-cross)"
+  />
+
+  <path
+    d="M17 32H24L27.5 24.5L32 39.5L36 28L39 32H47"
+    stroke="#1E3A5F"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
