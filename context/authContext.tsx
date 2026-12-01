@@ -1,7 +1,7 @@
 
 "use client";
 
-const API = "http://localhost:5000";
+import { API_URL as API } from "@/lib/api";
 
 import {
   createContext,

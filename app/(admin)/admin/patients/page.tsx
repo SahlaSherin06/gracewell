@@ -3,9 +3,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import {  Search,  Users,  UserPlus,  Activity,  Eye,  Trash2,  Calendar,  Phone,  Mail,  Droplet,  Loader2,  UserCircle,  ShieldCheck,AlertTriangle} from "lucide-react";
-import { getAllPatients, getAllAppointments, getAllPrescriptions, updatePatient } from "@/lib/api";
-
-const API = "http://localhost:5000";
+import { API_URL as API, getAllPatients, getAllAppointments, getAllPrescriptions, updatePatient } from "@/lib/api";
 
 const deletePatientLocally = async (id: string | number) => {
   const res = await fetch(`${API}/patients/${id}`, { method: "DELETE" });

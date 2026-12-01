@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { getPatientById, getAppointmentsByPatient } from "@/lib/api";
+import { API_URL, getPatientById, getAppointmentsByPatient } from "@/lib/api";
 import {  FileText,  Phone,  Mail,  ChevronLeft,  CalendarDays,  Clock,  AlertCircle,  ExternalLink,  MapPin,  Activity,  HeartPulse,} from "lucide-react";
 
 export default function PatientMedicalHistory() {
@@ -26,7 +26,7 @@ export default function PatientMedicalHistory() {
         setPatient(patientData);
         setAppointments(patientAppointments);
 
-        const res = await fetch("http://localhost:5000/prescriptions");
+        const res = await fetch(`${API_URL}/prescriptions`);
         const allPrescriptions = await res.json();
         const patientPrescriptions = allPrescriptions.filter(
           (p: any) => String(p.patientId) === String(patientId)

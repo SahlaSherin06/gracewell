@@ -7,7 +7,7 @@ import Link from "next/link";
 import { Star } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { getAllDoctors } from "@/lib/api";
+import { API_URL, getAllDoctors } from "@/lib/api";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -202,7 +202,7 @@ export default function DoctorDetailsPage() {
                     const newReviews = [...(doctor.reviews || []), newReview];
                     
                     try {
-                      const res = await fetch(`http://localhost:5000/doctors/${doctor.id}`, {
+                      const res = await fetch(`${API_URL}/doctors/${doctor.id}`, {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ reviews: newReviews })

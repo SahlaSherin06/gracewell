@@ -1,7 +1,8 @@
 import { Doctor } from "@/types/doctor"
 import { Patient } from "@/types/patient"
 
-const API = "http://localhost:5000"
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || "/api"
+const API = API_URL
 
 // --- PATIENT APIs ---
 

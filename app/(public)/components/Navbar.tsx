@@ -112,14 +112,18 @@ export default function Navbar() {
         </div>
 
         {/* MOBILE MENU BUTTON */}
-        <button className="lg:hidden text-[#1E3A5F]" onClick={() => setMenuOpen(!menuOpen)}>
+        <button
+          aria-label="Toggle navigation menu"
+          className="lg:hidden text-[#1E3A5F] p-1"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
           {menuOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
       </div>
 
       {/* NAV */}
       <nav className="bg-[#1E3A5F] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-12 flex justify-between items-center">
+        <div className="hidden lg:flex max-w-7xl mx-auto px-4 sm:px-6 h-12 justify-between items-center">
 
           {/* DESKTOP LINKS */}
           <div className="hidden lg:flex gap-6 text-[12px] uppercase">

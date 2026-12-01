@@ -7,7 +7,7 @@ import {
   ChevronLeft, ChevronRight, Stethoscope, Loader2, Edit3 
 } from "lucide-react"; 
 import { toast } from "react-toastify";
-import { getAllDoctors, createAppointment, checkAvailability, updateAppointment } from "@/lib/api";
+import { API_URL, getAllDoctors, createAppointment, checkAvailability, updateAppointment } from "@/lib/api";
 import { Doctor } from "@/types/doctor";
 import { useAuth } from "@/context/authContext";
 
@@ -117,7 +117,7 @@ function AppointmentContent() {
       if (selectedDoctor && formData.date) {
         try {
           // You need to import getAppointmentsByDoctor
-          const res = await fetch(`http://localhost:5000/appointments`);
+          const res = await fetch(`${API_URL}/appointments`);
           const allApps = await res.json();
           const taken = allApps
             .filter((a: any) => String(a.doctorId) === String(selectedDoctor.id) && a.date === formData.date && a.status !== "Cancelled" && a.status !== "Rejected")

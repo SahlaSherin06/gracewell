@@ -3,6 +3,7 @@
 import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/authContext";
+import { API_URL } from "@/lib/api";
 import { toast } from "react-toastify";
 import Link from "next/link";
 
@@ -22,15 +23,15 @@ const handleLogin = async (e: React.FormEvent) => {
   setLoading(true);
 
   try {
-    const patients = await fetch("http://localhost:5000/patients").then((res) =>
+    const patients = await fetch(`${API_URL}/patients`).then((res) =>
       res.json()
     );
 
-    const doctors = await fetch("http://localhost:5000/doctors").then((res) =>
+    const doctors = await fetch(`${API_URL}/doctors`).then((res) =>
       res.json()
     );
 
-    const admins = await fetch("http://localhost:5000/admins").then((res) =>
+    const admins = await fetch(`${API_URL}/admins`).then((res) =>
       res.json()
     );
 

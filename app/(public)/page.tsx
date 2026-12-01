@@ -80,7 +80,7 @@ export default function Home() {
   }, [user]);
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC]">
+    <main className="min-h-screen bg-[#F8FAFC] overflow-x-hidden">
       <HomeSectionOne />
       <HomeSectionTwo doctors={doctors} loading={loading} />
     </main>
