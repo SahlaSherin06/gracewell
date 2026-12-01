@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/context/authContext";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getAppointmentsByDoctor, updateAppointmentStatus, getUserById} from "@/lib/api";
@@ -8,7 +8,7 @@ import { Search, Calendar, Clock, Phone, CheckCircle, Eye, FileText, X, Users} f
 
 type AppointmentStatus = "Pending" | "Completed" | "Cancelled" | "Accepted";
 
-export default function DoctorAppointmentsPage() {
+function DoctorAppointmentsContent() {
   const { user } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -566,6 +566,20 @@ export default function DoctorAppointmentsPage() {
       </div>
     </div>
     </div>
+  );
+}
+
+export default function DoctorAppointmentsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
+          <div className="text-slate-500 text-sm font-medium">Loading appointments...</div>
+        </div>
+      }
+    >
+      <DoctorAppointmentsContent />
+    </Suspense>
   );
 }
 
