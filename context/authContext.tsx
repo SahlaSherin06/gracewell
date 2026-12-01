@@ -46,7 +46,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return;
       }
 
-      const parsed = JSON.parse(savedUser);
+      let parsed: any = null;
+      try {
+        parsed = JSON.parse(savedUser);
+      } catch {
+        localStorage.removeItem("gracewell_user");
+        setLoading(false);
+        return;
+      }
+
+      if (!parsed?.id || parsed?.error) {
+        localStorage.removeItem("gracewell_user");
+        setUser(null);
+        setLoading(false);
+        return;
+      }
 
       try {
         const endpoint =
@@ -56,7 +70,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             ? `${API}/admins/${parsed.id}`
             : `${API}/patients/${parsed.id}`;
 
-        const freshUser = await fetch(endpoint).then((r) => r.json());
+        const res = await fetch(endpoint);
+        if (!res.ok) throw new Error("Failed to refresh user");
+        const freshUser = await res.json();
+        if (!freshUser?.id) throw new Error("Invalid user response");
 
         const mergedUser = {
           ...freshUser,

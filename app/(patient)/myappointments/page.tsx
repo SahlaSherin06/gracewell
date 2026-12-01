@@ -11,7 +11,7 @@ import gsap from "gsap";
 type TabType = "All" | "Upcoming" | "Completed" | "Cancelled";
 
 export default function MyAppointments() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter(); 
   const [appointments, setAppointments] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<TabType>("All");
@@ -24,7 +24,11 @@ export default function MyAppointments() {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    if (!user?.id) return;
+    if (authLoading) return;
+    if (!user?.id) {
+      setLoading(false);
+      return;
+    }
 
     const loadData = async () => {
       try {
@@ -64,7 +68,7 @@ export default function MyAppointments() {
     };
 
     loadData();
-  }, [user]);
+  }, [user, authLoading]);
 
   const executeCancel = async (id: string) => {
     try {

@@ -11,7 +11,7 @@ import gsap from "gsap";
 export default function AppointmentDetails() {
   const { id } = useParams();
   const router = useRouter();
-  const { user } = useAuth() as any; 
+  const { user, loading: authLoading } = useAuth() as any; 
 
   const [appointment, setAppointment] = useState<any>(null);
   const [doctor, setDoctor] = useState<any>(null);
@@ -23,8 +23,10 @@ export default function AppointmentDetails() {
   const rightRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!user?.id) {
-        return; 
+      setLoading(false);
+      return;
     }
 
     const loadData = async () => {
@@ -49,7 +51,7 @@ export default function AppointmentDetails() {
     };
 
     loadData();
-  }, [id, user]);
+  }, [id, user, authLoading]);
 
   // GSAP
   useEffect(() => {

@@ -142,14 +142,20 @@ export const createAppointment = async (data: any) => {
 
 export const getAppointmentsByPatient = async (patientId: string | number) => {
   const res = await fetch(`${API}/appointments`);
+  if (!res.ok) throw new Error("Failed to fetch appointments");
   const data = await res.json();
-  return data.filter((app: any) => String(app.patientId) === String(patientId));
+  return Array.isArray(data)
+    ? data.filter((app: any) => String(app.patientId) === String(patientId))
+    : [];
 };
 
 export const getAppointmentsByDoctor = async (doctorId: string | number) => {
   const res = await fetch(`${API}/appointments`);
+  if (!res.ok) throw new Error("Failed to fetch appointments");
   const data = await res.json();
-  return data.filter((app: any) => String(app.doctorId) === String(doctorId));
+  return Array.isArray(data)
+    ? data.filter((app: any) => String(app.doctorId) === String(doctorId))
+    : [];
 };
 
 export const updateAppointmentStatus = async (

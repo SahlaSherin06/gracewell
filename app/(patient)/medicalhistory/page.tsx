@@ -7,7 +7,7 @@ import {  Calendar,  Stethoscope,  Activity,  Loader2,  Pill,  ClipboardList,  C
 import gsap from "gsap";
 
 export default function MedicalHistoryPage() {
-  const { user } = useAuth() as any;
+  const { user, loading: authLoading } = useAuth() as any;
 
   const [loading, setLoading] = useState(true);
   const [appointments, setAppointments] = useState<any[]>([]);
@@ -19,38 +19,46 @@ export default function MedicalHistoryPage() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const fetchData = async () => {
-      if (!user?.id) return;
-
-      setLoading(true);
-
-      const [apps, docs, rxs] = await Promise.all([
-        getAppointmentsByPatient(user.id),
-        getAllDoctors(),
-        getPrescriptionsByPatient(user.id)
-      ]);
-
-      const history = apps.filter((app: any) => app.status?.toLowerCase() === "completed");
-      
-      // Sort by date descending
-      history.sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-      // Attach prescription
-      const historyWithRx = history.map((app: any) => {
-        return {
-          ...app,
-          rx: rxs.find((r: any) => r.appointmentId === app.id) || null
-        }
-      });
-
-      setAppointments(historyWithRx);
-      setDoctors(docs);
-
+    if (authLoading) return;
+    if (!user?.id) {
       setLoading(false);
+      return;
+    }
+
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+
+        const [apps, docs, rxs] = await Promise.all([
+          getAppointmentsByPatient(user.id),
+          getAllDoctors(),
+          getPrescriptionsByPatient(user.id)
+        ]);
+
+        const history = apps.filter((app: any) => app.status?.toLowerCase() === "completed");
+        
+        // Sort by date descending
+        history.sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+        // Attach prescription
+        const historyWithRx = history.map((app: any) => {
+          return {
+            ...app,
+            rx: rxs.find((r: any) => r.appointmentId === app.id) || null
+          }
+        });
+
+        setAppointments(historyWithRx);
+        setDoctors(docs);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchData();
-  }, [user]);
+  }, [user, authLoading]);
 
   useEffect(() => {
     if (!loading && appointments.length > 0 && containerRef.current) {
